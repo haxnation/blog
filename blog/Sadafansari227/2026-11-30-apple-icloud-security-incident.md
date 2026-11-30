@@ -1,10 +1,13 @@
+---
+slug: apple-icloud-security-incident
+title: "Inside the 2014 Apple iCloud Security Incident"
+authors: [Sadafansari227]
+tags: [cybersecurity, cloud-security, incident-analysis]
+date: 2026-11-30T10:00:00.000Z
+description: "An analysis of the 2014 Apple iCloud celebrity account compromises, attack methods, security weaknesses, and lessons for cloud security."
+---
+
 Inside the 2014 Apple iCloud Security Incident
-
-Category: Cybersecurity | Cloud Security | Incident Analysis
-
-Author: Sadaf Ansari
-
-Incident: Apple iCloud Celebrity Account Compromise (2014)
 
 1. Introduction
 
@@ -18,7 +21,9 @@ Subsequent criminal investigations also documented phishing schemes used to obta
 
 This case study examines the incident from a cybersecurity perspective, focusing on the attack surface, authentication weaknesses, credential theft, account takeover, data exposure, incident response, and security lessons relevant to modern cloud environments.
 
-<!-- truncate -->2. Incident Overview
+<!-- truncate -->
+
+2. Incident Overview
 
 In late August and early September 2014, private photographs belonging to multiple celebrities appeared on online forums and websites.
 
