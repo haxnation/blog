@@ -178,11 +178,17 @@ The incident highlights the relationship between identity security, authenticati
 The following table distinguishes documented attack elements from broader security considerations.
 
 Security area| Analysis
+
 Credential security| Usernames and passwords were targeted
+
 Phishing| Fraudulent messages were used in related criminal schemes
+
 Account recovery| Security questions were included in Apple's description of targeted attacks
+
 Identity protection| Unauthorized access to legitimate accounts
+
 Data protection| Private information was accessed and exposed
+
 Monitoring| Suspicious authentication and account activity require detection
 
 Important forensic distinction: Not every possible weakness listed above was independently confirmed as the cause of every compromised account. Apple's public statement identified targeted attacks against usernames, passwords, and security questions, while later criminal proceedings documented specific phishing schemes.
