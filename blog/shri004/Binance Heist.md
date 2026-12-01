@@ -2,7 +2,7 @@
 slug: bella-ciao-billions-binance-crypto-heist
 title: "Bella Ciao, Billions: Inside the Binance Crypto Heist"
 authors: [shri004]
-tags: [cybersecurity, social-engineering, cryptocurrency]
+tags: [Cybersecurity, Cryptocurrency, Binance, Crypto-Heist, Social-Engineering, Supply-Chain, Malware, Ethereum, EIP-7702, Wallet-Security, Incident-Response]
 date: 2026-11-26T04:46:00.000Z
 description: "How a seemingly normal recruitment process became part of a sophisticated cyberattack."
 ---
@@ -10,6 +10,8 @@ description: "How a seemingly normal recruitment process became part of a sophis
 # Bella Ciao, Billions: Inside the Binance Crypto Heist
 
 *How a seemingly normal recruitment process became part of a sophisticated cyberattack.*
+
+<!-- truncate -->
 
 ## 1. When Billions Disappeared in 20 Minutes
 
@@ -26,8 +28,6 @@ Yes, a job interview.
 The operation was a complex, multi-stage attack that included social engineering, compromised devices, internal systems, and the exploitation of Ethereum's EIP-7702 authorisation mechanism.
 
 So, let's unpack the whole lore, from how the attack began to how it eventually unfolded.
-
-<!-- truncate -->
 
 ## 2. First, A Little Crypto 101
 
