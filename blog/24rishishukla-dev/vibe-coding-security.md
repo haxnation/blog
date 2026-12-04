@@ -1,6 +1,6 @@
 ---
 title: "Security in the Era of Vibe Coding: Ship It, But Check It First"
-author: "Rishi Shukla"
+authors: "24rishishukla-dev"
 date: "2026-12-02"
 tags: [Vibe Coding, AI Security, Cybersecurity, Secure Coding, Prompt Engineering]
 ---
