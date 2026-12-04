@@ -289,9 +289,17 @@
             <name>Shrishti Yadav</name>
             <uri>https://github.com/shri004</uri>
         </author>
-        <category label="cybersecurity" term="cybersecurity"/>
-        <category label="social-engineering" term="social-engineering"/>
-        <category label="cryptocurrency" term="cryptocurrency"/>
+        <category label="Cybersecurity" term="Cybersecurity"/>
+        <category label="Cryptocurrency" term="Cryptocurrency"/>
+        <category label="Binance" term="Binance"/>
+        <category label="Crypto-Heist" term="Crypto-Heist"/>
+        <category label="Social-Engineering" term="Social-Engineering"/>
+        <category label="Supply-Chain" term="Supply-Chain"/>
+        <category label="Malware" term="Malware"/>
+        <category label="Ethereum" term="Ethereum"/>
+        <category label="EIP-7702" term="EIP-7702"/>
+        <category label="Wallet-Security" term="Wallet-Security"/>
+        <category label="Incident-Response" term="Incident-Response"/>
     </entry>
     <entry>
         <title type="html"><![CDATA[How to Test an AI Agent Without It Escaping: A Containment Guide Built From 2026's Breakouts]]></title>
