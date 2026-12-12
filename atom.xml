@@ -2,12 +2,968 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://haxnation.github.io/blog</id>
     <title>Haxnation Blog Blog</title>
-    <updated>2026-12-02T00:00:00.000Z</updated>
+    <updated>2026-12-12T15:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://haxnation.github.io/blog"/>
     <subtitle>Haxnation Blog Blog</subtitle>
     <icon>https://haxnation.github.io/blog/img/favicon.svg</icon>
     <rights>Copyright © 2026 Haxnation. All rights reserved.</rights>
+    <entry>
+        <title type="html"><![CDATA[Summary of HTB Mumbai Meetup #21 held on 12th December 2026]]></title>
+        <id>https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary</id>
+        <link href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary"/>
+        <updated>2026-12-12T15:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A structured, first-principles summary of Hack The Box Mumbai Meetup #21 held on 12th December 2026, covering Session 1 on Zombie APIs and Session 2 on advanced authentication abuse and defense in Microsoft Entra ID.
+]]></summary>
+        <content type="html"><![CDATA[<p>This post summarizes both sessions presented at <strong>Hack The Box Meetup Mumbai #21</strong> held on <strong>12th December 2026</strong>, covering Zombie API discovery and governance in Session 1 and advanced authentication abuse in Microsoft Entra ID in Session 2.</p>
+<style>
+.diagram-container { margin: 1.8rem auto; max-width: 820px; text-align: center; }
+.diagram-caption { font-size: 0.92rem; color: #4a5568; margin-top: 0.6rem; font-weight: 500; }
+.diagram-img { width: 100%; max-width: 780px; border-radius: 8px; box-shadow: 0 12px 28px rgba(0,0,0,0.06); display: inline-block; }
+.diagram-svg { width: 100%; max-width: 780px; height: auto; display: inline-block; transition: transform 0.25s ease; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.04)); }
+.diagram-svg:hover { transform: scale(1.008); }
+.diagram-text { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #2d3748; font-size: 12px; }
+.diagram-text-muted { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #4a5568; font-size: 11px; }
+.diagram-title { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1a202c; font-size: 13px; font-weight: 700; }
+.term-tip { position: relative; border-bottom: 1.5px dotted #2b6cb0; cursor: help; font-weight: 600; }
+[data-theme='dark'] .term-tip { border-bottom-color: #5ce1e6; }
+.term-tip::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: 280px; padding: 8px 10px; border-radius: 6px; background: #111827; color: #f9fafb; border: 1px solid #5ce1e6; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 0.8rem; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); opacity: 0; visibility: hidden; pointer-events: none; z-index: 50; transition: opacity 0.15s ease; }
+.term-tip:hover::after, .term-tip:focus::after { opacity: 1; visibility: visible; }
+@media (max-width: 640px) { .term-tip::after { left: 0; transform: none; max-width: 240px; } }
+</style>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="meetup-agenda">Meetup Agenda<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#meetup-agenda" class="hash-link" aria-label="Direct link to Meetup Agenda" title="Direct link to Meetup Agenda" translate="no">​</a></h3>
+<ol>
+<li class=""><strong>Session 1:</strong> <em>"Zombie API: The Endpoint That Refused to Die"</em> by <strong>Salil Mhatre</strong></li>
+<li class=""><strong>Session 2:</strong> <em>"Identity Under Attack - Advanced Authentication Abuse in Microsoft Entra ID"</em> by <strong>Akhshay T P</strong></li>
+</ol>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="session-1-zombie-api-the-endpoint-that-refused-to-die-by-salil-mhatre">Session 1: "Zombie API: The Endpoint That Refused to Die" by Salil Mhatre<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#session-1-zombie-api-the-endpoint-that-refused-to-die-by-salil-mhatre" class="hash-link" aria-label="Direct link to Session 1: &quot;Zombie API: The Endpoint That Refused to Die&quot; by Salil Mhatre" title="Direct link to Session 1: &quot;Zombie API: The Endpoint That Refused to Die&quot; by Salil Mhatre" translate="no">​</a></h2>
+<p>This session examined why retired, forgotten, and unmonitored API endpoints remain one of the highest-impact blind spots in modern web and mobile infrastructure. In industry standards, this failure is mapped directly to <span class="term-tip" tabindex="0" data-tip="The ninth category in the OWASP API Security Top 10 (2023), covering security risks caused by outdated API documentation, unretired versions, and missing asset tracking."><strong>OWASP API9:2023 (Improper Inventory Management)</strong></span>.</p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-1-first-principles-understanding-apis-and-zombie-apis">Part 1: First Principles: Understanding APIs and Zombie APIs<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-1-first-principles-understanding-apis-and-zombie-apis" class="hash-link" aria-label="Direct link to Part 1: First Principles: Understanding APIs and Zombie APIs" title="Direct link to Part 1: First Principles: Understanding APIs and Zombie APIs" translate="no">​</a></h3>
+<p>To understand why a Zombie API exists and why it is dangerous, break the concept down to how web backends actually operate step by step:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-how-an-api-endpoint-works-at-the-infrastructure-level">1. How an API Endpoint Works at the Infrastructure Level<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#1-how-an-api-endpoint-works-at-the-infrastructure-level" class="hash-link" aria-label="Direct link to 1. How an API Endpoint Works at the Infrastructure Level" title="Direct link to 1. How an API Endpoint Works at the Infrastructure Level" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>What an API is:</strong> An <strong>Application Programming Interface (API)</strong> is a structured network interface that lets software clients (such as a web browser, mobile app, or partner server) exchange structured data (typically JSON over HTTP, or XML in older SOAP services) with a backend server.</li>
+<li class=""><strong>What an endpoint is:</strong> An endpoint is a specific URL address (for example, <code>https://api.company.com/v1/users/profile</code>) that triggers a backend function.</li>
+<li class=""><strong>How a request reaches an endpoint:</strong> Before your request reaches backend code, it passes through four distinct layers:
+<ol>
+<li class=""><strong>DNS (Domain Name System):</strong> Translates a readable hostname like <code>api.company.com</code> into a server IP address.</li>
+<li class=""><strong>Load Balancer:</strong> Distributes incoming network traffic across backend servers.</li>
+<li class=""><strong>API Gateway / <span class="term-tip" tabindex="0" data-tip="Web Application Firewall: a security filter inspecting incoming HTTP requests to block common web attacks and enforce rate limits before traffic reaches application code.">WAF</span>:</strong> Acts as the central checkpoint that enforces authentication rules, rate limits, and logging.</li>
+<li class=""><strong>Application Router:</strong> Maps the URL path (<code>/v1/users/profile</code>) to the specific code function that queries the database.</li>
+</ol>
+</li>
+<li class=""><strong>Core operational truth:</strong> <mark>Deploying a new API version (<code>/v2/</code>) does not automatically remove the old version (<code>/v1/</code>).</mark> Unless an engineer explicitly deletes the route, shuts down the old server or container, and updates DNS or gateway routing rules, the old code stays reachable on the internet and keeps whatever database permissions it originally held.</li>
+</ul>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain"># Current managed endpoint (enforces auth, rate limits, and filtered fields)</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">GET /api/v2/users/1042 HTTP/1.1</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">-&gt; 401 Unauthorized (missing bearer token, X-RateLimit-Remaining: 59)</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"># Forgotten legacy endpoint (still wired to backend DB without modern checks)</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">GET /api/v1/users/1042 HTTP/1.1</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">-&gt; 200 OK {"id":1042,"email":"user@example.com","phone":"+91...","dob":"..."}</span><br></div></code></pre></div></div>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-what-are-zombie-apis">2. What Are Zombie APIs?<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#2-what-are-zombie-apis" class="hash-link" aria-label="Direct link to 2. What Are Zombie APIs?" title="Direct link to 2. What Are Zombie APIs?" translate="no">​</a></h4>
+<ul>
+<li class=""><mark>A <strong>Zombie API</strong> is an outdated, deprecated, or replaced API endpoint that teams assume is retired, yet remains deployed, reachable over the network, and connected to live backend systems or databases.</mark></li>
+<li class="">Every Zombie API shares four core characteristics:
+<ul>
+<li class=""><strong>Originally legitimate:</strong> It was built intentionally for an older app release, a beta test, a partner integration, or QA testing.</li>
+<li class=""><strong>Currently unmaintained:</strong> No engineering team actively patches, reviews, or updates its code.</li>
+<li class=""><strong>Absent from inventory:</strong> It no longer appears in current <span class="term-tip" tabindex="0" data-tip="OpenAPI (formerly Swagger) is a standardized specification format (JSON or YAML) used by engineering teams to document every valid API route, parameter, and response.">OpenAPI/Swagger</span> documentation, security testing scopes, or active monitoring dashboards.</li>
+<li class=""><strong>Still functionally wired:</strong> It continues to process requests and query production or sensitive databases.</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-zombie-api-vs-shadow-api">3. Zombie API vs. Shadow API<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#3-zombie-api-vs-shadow-api" class="hash-link" aria-label="Direct link to 3. Zombie API vs. Shadow API" title="Direct link to 3. Zombie API vs. Shadow API" translate="no">​</a></h4>
+<p>Both categories fall under <strong>OWASP API9:2023 (Improper Inventory Management)</strong> because the organization lacks an accurate record of what is running. However, they differ in how they start and why security teams miss them:</p>
+<ul>
+<li class=""><strong>Shadow API:</strong> <mark>An API endpoint created and exposed <strong>without official knowledge, documentation, or security approval</strong>.</mark> For example, a developer deploys a quick debug service or bypasses the central API gateway to ship an urgent feature. It was <em>never</em> recorded in the official inventory from day one.</li>
+<li class=""><strong>Zombie API:</strong> <mark>An API endpoint that <strong>was once known, approved, or intentionally deployed</strong>, became outdated or replaced, and <strong>was never properly decommissioned</strong>.</mark> It fell off the active radar over time rather than starting out hidden.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Dimension</th><th>Active (Managed) API</th><th>Shadow API</th><th>Zombie API</th></tr></thead><tbody><tr><td><strong>Origin</strong></td><td>Built and released through the standard <span class="term-tip" tabindex="0" data-tip="Software Development Life Cycle: the structured engineering process covering planning, development, testing, deployment, and retirement.">SDLC</span></td><td>Deployed outside governance or without approval</td><td>Previously legitimate (old version, test, or legacy feature)</td></tr><tr><td><strong>Documentation Status</strong></td><td>Current in OpenAPI, Swagger, or internal API catalog</td><td>Never documented</td><td>Outdated docs exist in old repositories or archives, or nowhere</td></tr><tr><td><strong>Security and Gateway Coverage</strong></td><td>Behind API gateway, WAF, auth, and rate limits</td><td>Often bypasses API gateway and security reviews</td><td>Often bypasses newer gateway policies or runs outdated auth logic</td></tr><tr><td><strong>Why It Is Missed</strong></td><td>Actively tracked</td><td>Lack of deployment gates and automated discovery</td><td>Lack of ownership, sunset dates, and automated teardown</td></tr><tr><td><strong>Primary Risk</strong></td><td>Standard application bugs patched in routine cycles</td><td>Unreviewed code exposed directly to the internet</td><td>Unpatched legacy flaws and weak auth wired to live databases</td></tr></tbody></table>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-2-how-do-apis-become-zombies">Part 2: How Do APIs Become Zombies?<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-2-how-do-apis-become-zombies" class="hash-link" aria-label="Direct link to Part 2: How Do APIs Become Zombies?" title="Direct link to Part 2: How Do APIs Become Zombies?" translate="no">​</a></h3>
+<p>APIs do not become zombies at random. They remain alive because of specific engineering, operational, and organizational gaps:</p>
+<div class="diagram-container">
+<figure>
+<svg class="diagram-svg" viewBox="0 0 780 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="zArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4a5568"></path>
+    </marker>
+  </defs>
+  <rect x="15" y="25" width="165" height="145" rx="8" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.6"></rect>
+  <text x="97" y="52" text-anchor="middle" class="diagram-title">1. Creation</text>
+  <text x="97" y="78" text-anchor="middle" class="diagram-text-muted">Built for /v1, QA,</text>
+  <text x="97" y="96" text-anchor="middle" class="diagram-text-muted">beta, or old mobile app</text>
+  <text x="97" y="122" text-anchor="middle" class="diagram-text-muted">Connected to live</text>
+  <text x="97" y="138" text-anchor="middle" class="diagram-text-muted">backend &amp; database</text>
+  <line x1="180" y1="97" x2="205" y2="97" stroke="#4a5568" stroke-width="1.6" marker-end="url(#zArrow)"></line>
+  <rect x="210" y="25" width="165" height="145" rx="8" fill="#feebc8" stroke="#dd6b20" stroke-width="1.6"></rect>
+  <text x="292" y="52" text-anchor="middle" class="diagram-title">2. Replacement</text>
+  <text x="292" y="78" text-anchor="middle" class="diagram-text-muted">/v2 launches with</text>
+  <text x="292" y="96" text-anchor="middle" class="diagram-text-muted">modern auth &amp; WAF</text>
+  <text x="292" y="122" text-anchor="middle" class="diagram-text-muted">Docs updated for /v2;</text>
+  <text x="292" y="138" text-anchor="middle" class="diagram-text-muted">/v1 never turned off</text>
+  <line x1="375" y1="97" x2="400" y2="97" stroke="#4a5568" stroke-width="1.6" marker-end="url(#zArrow)"></line>
+  <rect x="405" y="25" width="165" height="145" rx="8" fill="#edf2f7" stroke="#718096" stroke-width="1.6"></rect>
+  <text x="487" y="52" text-anchor="middle" class="diagram-title">3. Drift &amp; Neglect</text>
+  <text x="487" y="78" text-anchor="middle" class="diagram-text-muted">Owners leave; QA</text>
+  <text x="487" y="96" text-anchor="middle" class="diagram-text-muted">only tests new code</text>
+  <text x="487" y="122" text-anchor="middle" class="diagram-text-muted">No patches, no logs,</text>
+  <text x="487" y="138" text-anchor="middle" class="diagram-text-muted">dropped from inventory</text>
+  <line x1="570" y1="97" x2="595" y2="97" stroke="#4a5568" stroke-width="1.6" marker-end="url(#zArrow)"></line>
+  <rect x="600" y="25" width="165" height="145" rx="8" fill="#fff5f5" stroke="#e53e3e" stroke-width="1.6"></rect>
+  <text x="682" y="52" text-anchor="middle" class="diagram-title" fill="#c53030">4. Exploitation</text>
+  <text x="682" y="78" text-anchor="middle" class="diagram-text-muted">Found via recon or</text>
+  <text x="682" y="96" text-anchor="middle" class="diagram-text-muted">old app/JS bundles</text>
+  <text x="682" y="122" text-anchor="middle" class="diagram-text-muted">Bypasses /v2 controls;</text>
+  <text x="682" y="138" text-anchor="middle" class="diagram-text-muted">direct data exposure</text>
+</svg>
+<figcaption class="diagram-caption"><strong>Fig 1.1:</strong> Lifecycle of a Zombie API from initial legitimate deployment to unmonitored exploitation.</figcaption>
+</figure>
+</div>
+<ol>
+<li class=""><strong>Forgotten Versions:</strong>
+<ul>
+<li class=""><strong>What happens:</strong> Engineering ships <code>/api/v2/</code> or <code>/api/v3/</code> with stricter authentication, input validation, and rate limits, while keeping <code>/api/v1/</code> deployed temporarily during migration.</li>
+<li class=""><strong>Why it becomes a zombie:</strong> No shutdown date is enforced. Over months, <code>/v1/</code> drops out of active documentation while its route remains active on the server.</li>
+</ul>
+</li>
+<li class=""><strong>Developer Exits:</strong>
+<ul>
+<li class=""><strong>What happens:</strong> The engineer or contractor who built a microservice, internal tool, or integration leaves the organization.</li>
+<li class=""><strong>Why it becomes a zombie:</strong> Without documented architecture or ownership transfer, remaining engineers avoid shutting down unfamiliar services in production out of fear of breaking unknown dependencies.</li>
+</ul>
+</li>
+<li class=""><strong>Test APIs Left Behind:</strong>
+<ul>
+<li class=""><strong>What happens:</strong> Developers spin up temporary staging, QA, or debugging endpoints (for example, <code>test-api.company.com</code> or services on non-standard ports) to test features quickly.</li>
+<li class=""><strong>Why it becomes a zombie:</strong> Testing finishes, the team moves to the next sprint, and the endpoint stays exposed, often with disabled authentication and direct access to production or production-cloned databases.</li>
+</ul>
+</li>
+<li class=""><strong>QA Looked the Other Way:</strong>
+<ul>
+<li class=""><strong>What happens:</strong> Release testing verifies that <em>new</em> endpoints function properly and pass current security checks.</li>
+<li class=""><strong>Why it becomes a zombie:</strong> QA checklists rarely verify whether <em>superseded</em> endpoints were disabled, blocked at the gateway, or removed from deployment configs.</li>
+</ul>
+</li>
+<li class=""><strong>Old Apps Still Using It:</strong>
+<ul>
+<li class=""><strong>What happens:</strong> Older mobile app releases (Android and iOS) or hardware/IoT clients contain hardcoded legacy API URLs.</li>
+<li class=""><strong>Why it becomes a zombie:</strong> Because some users never upgrade their mobile app, product teams keep legacy endpoints running for backward compatibility, yet stop applying new security controls to those older endpoints.</li>
+</ul>
+</li>
+<li class=""><strong>Abandoned Projects:</strong>
+<ul>
+<li class=""><strong>What happens:</strong> Promotional microsites, experimental features, pilot products, or discontinued integrations lose business sponsorship.</li>
+<li class=""><strong>Why it becomes a zombie:</strong> Development stops, while cloud servers, load balancer rules, and DNS records stay active indefinitely.</li>
+</ul>
+</li>
+<li class=""><strong>Company Takeovers (Mergers and Acquisitions):</strong>
+<ul>
+<li class=""><strong>What happens:</strong> An organization acquires another company and inherits its domains, subsidiaries, cloud accounts, and legacy software.</li>
+<li class=""><strong>Why it becomes a zombie:</strong> Inherited infrastructure frequently sits outside the parent company's central API gateway, WAF, and <span class="term-tip" tabindex="0" data-tip="Configuration Management Database: a central inventory tracking an organization's hardware, software, domains, and service ownership.">asset inventory</span>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-3-what-happens-inside-a-firm-when-a-zombie-api-is-exploited">Part 3: What Happens Inside a Firm When a Zombie API Is Exploited?<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-3-what-happens-inside-a-firm-when-a-zombie-api-is-exploited" class="hash-link" aria-label="Direct link to Part 3: What Happens Inside a Firm When a Zombie API Is Exploited?" title="Direct link to Part 3: What Happens Inside a Firm When a Zombie API Is Exploited?" translate="no">​</a></h3>
+<p>When an attacker exploits a Zombie API, the technical incident quickly reveals an internal accountability gap across teams:</p>
+<ol>
+<li class=""><strong>Attacker Finds the API:</strong> Reconnaissance uncovers an unmonitored subdomain, legacy route, or old client endpoint, and the attacker begins extracting data or running payloads.</li>
+<li class=""><strong>SOC Receives an Alert:</strong> The <span class="term-tip" tabindex="0" data-tip="Security Operations Center: the team responsible for monitoring alerts, triaging threats, and coordinating incident response.">SOC</span> sees an indirect symptom, such as abnormal outbound database traffic, unusual query load, or an external breach notification, rather than a clear API gateway alert.</li>
+<li class=""><strong>Security Engineer Discovers an "Invisible" API:</strong> While tracing the source of the anomaly, incident responders find traffic hitting an endpoint absent from the official asset inventory, Swagger portal, and penetration testing scope.</li>
+<li class=""><strong>Developers Are Confused About What Happened:</strong> Developers inspect the active codebase (<code>/v2/</code>), see proper authentication and validation in place, and insist the vulnerability cannot exist in their code.</li>
+<li class=""><strong>DevOps Discovers the Zombie Is Still Deployed:</strong> Infrastructure investigation reveals an old container, virtual machine, ingress rule, or DNS mapping still routing live traffic to an unmaintained service.</li>
+<li class=""><strong>QA Realizes Another Surface Was Missed:</strong> Quality assurance identifies that testing covered current release paths only and never verified route retirement or legacy environment isolation.</li>
+<li class=""><strong>Manager Calls an Emergency Meeting:</strong> Leadership convenes engineering, DevOps, QA, and security to assess the blast radius, exposed customer records, and legal reporting obligations.</li>
+<li class=""><strong>Cross-Team Blame ("Not My Fault"):</strong> Without pre-assigned endpoint ownership, developers blame DevOps for leaving old infrastructure running, DevOps blames developers for never filing a teardown ticket, and security points to undocumented releases.</li>
+</ol>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>note</div><div class="admonitionContent_BuS1"><p>A Zombie API breach is rarely caused by an unknown software flaw. It is caused by <strong>missing ownership, missing sunset dates, and unverified decommissioning</strong>.</p></div></div>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-4-what-can-an-attacker-do-with-a-zombie-api-endpoint">Part 4: What Can an Attacker Do With a Zombie API Endpoint?<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-4-what-can-an-attacker-do-with-a-zombie-api-endpoint" class="hash-link" aria-label="Direct link to Part 4: What Can an Attacker Do With a Zombie API Endpoint?" title="Direct link to Part 4: What Can an Attacker Do With a Zombie API Endpoint?" translate="no">​</a></h3>
+<p>Once an attacker finds a live Zombie API, they target the protections that modern endpoints enforce but legacy endpoints lack:</p>
+<ul>
+<li class=""><strong>Bypass Authentication and Authorization Controls:</strong>
+<ul>
+<li class="">Abuse endpoints left completely unauthenticated (common in test or staging services).</li>
+<li class="">Exploit weaker legacy authentication mechanisms, such as static API keys, deprecated token formats, or missing account-status checks.</li>
+<li class="">Exploit <span class="term-tip" tabindex="0" data-tip="Broken Object Level Authorization (also known as IDOR): a vulnerability where an API does not verify whether the logged-in user actually owns the requested record ID."><strong>Broken Object Level Authorization (BOLA / IDOR)</strong></span>, where an endpoint accepts a record ID (such as <code>order_id=5021</code>) without checking whether the caller owns that record.</li>
+</ul>
+</li>
+<li class=""><strong>Perform Automated Mass Data Scraping:</strong>
+<ul>
+<li class="">Because zombie endpoints often sit outside centralized API gateways and rate limiters, attackers loop through sequential numeric IDs (<code>user_id=1</code>, <code>2</code>, <code>3</code>, and so on) at high speed without getting blocked.</li>
+</ul>
+</li>
+<li class=""><strong>Extract Excessive Data (Object Property Overexposure):</strong>
+<ul>
+<li class="">Older endpoints frequently serialize raw database rows directly into JSON or XML responses, leaking sensitive fields (emails, phone numbers, internal IDs, credentials, or personal data) that newer UIs and <code>/v2/</code> APIs filter out.</li>
+</ul>
+</li>
+<li class=""><strong>Exploit Unpatched Code Vulnerabilities:</strong>
+<ul>
+<li class="">Unmaintained legacy services remain vulnerable to classic injection and execution flaws, including <strong>SQL Injection</strong> (manipulating database queries), <strong><span class="term-tip" tabindex="0" data-tip="Cross-Site Scripting: injecting malicious JavaScript into a web response so it executes in another user's browser.">XSS</span></strong>, <strong><span class="term-tip" tabindex="0" data-tip="Server-Side Request Forgery: tricking a backend server into sending network requests to internal resources it trusts.">SSRF</span></strong>, and <strong><span class="term-tip" tabindex="0" data-tip="Remote Code Execution: running arbitrary system commands on the remote server.">RCE</span></strong>, even after the primary application stack has been hardened.</li>
+</ul>
+</li>
+<li class=""><strong>Operate With Minimal Detection:</strong>
+<ul>
+<li class="">Requests sent to endpoints omitted from WAF and <span class="term-tip" tabindex="0" data-tip="Security Information and Event Management: a platform that collects logs from servers, firewalls, and apps to trigger security alerts.">SIEM</span> logging often generate zero alerts until stolen data appears externally.</li>
+</ul>
+</li>
+<li class=""><strong>Pivot Into Internal Networks or Databases:</strong>
+<ul>
+<li class="">Exposed test or staging endpoints connected to shared backend networks or over-privileged database accounts give attackers a direct path into internal systems.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-5-real-world-scenarios">Part 5: Real-World Scenarios<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-5-real-world-scenarios" class="hash-link" aria-label="Direct link to Part 5: Real-World Scenarios" title="Direct link to Part 5: Real-World Scenarios" translate="no">​</a></h3>
+<p>The following real-world incidents show how forgotten, unauthenticated, or poorly managed endpoints cause large-scale breaches and regulatory penalties:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-optus-australia-2022">1. Optus (Australia, 2022)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#1-optus-australia-2022" class="hash-link" aria-label="Direct link to 1. Optus (Australia, 2022)" title="Direct link to 1. Optus (Australia, 2022)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>What happened:</strong> An unauthenticated, internet-accessible API endpoint exposed customer identity data without requiring valid access tokens or authorization checks.</li>
+<li class=""><strong>How it was abused:</strong> Predictable sequential identifiers allowed automated scraping across customer records without effective rate limiting or anomaly detection.</li>
+<li class=""><strong>Impact:</strong> Personal data of roughly <strong>10 million</strong> current and former customers (including names, dates of birth, addresses, passport numbers, and driver's license details) was compromised, prompting major regulatory and court proceedings such as ACMA Federal Court actions.</li>
+<li class=""><strong>Key lesson:</strong> Leaving an unauthenticated endpoint connected to live customer databases turns simple ID enumeration into a massive data breach.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-angel-one-india-2023">2. Angel One (India, 2023)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#2-angel-one-india-2023" class="hash-link" aria-label="Direct link to 2. Angel One (India, 2023)" title="Direct link to 2. Angel One (India, 2023)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>What happened:</strong> In April 2023, customer profile and financial details (reported across millions of client records in public breach disclosures) were exposed, followed by heightened regulatory enforcement over brokerage API governance, IP traceability controls, and monitoring of external partner ecosystems (including NSE compliance proceedings).</li>
+<li class=""><strong>Impact:</strong> Although Angel One stated core trading credentials and client funds were unaffected, leaked customer personal data and regulatory scrutiny demonstrated the business and compliance cost of weak visibility across external data interfaces.</li>
+<li class=""><strong>Key lesson:</strong> Regulated financial entities must maintain strict visibility and access verification across every API, partner integration, and legacy data store.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-justdial-india-2019-and-2021">3. JustDial (India, 2019 and 2021)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#3-justdial-india-2019-and-2021" class="hash-link" aria-label="Direct link to 3. JustDial (India, 2019 and 2021)" title="Direct link to 3. JustDial (India, 2019 and 2021)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>What happened:</strong> In 2019, researchers uncovered an unprotected legacy API flaw exposing profile data for up to 156 million users. JustDial patched the issue, yet in 2020-2021 an older, unmaintained legacy endpoint was accidentally reintroduced into production and remained exposed for months until the same researcher (Rajshekhar Rajaharia) reported the regression.</li>
+<li class=""><strong>Impact:</strong> Names, email addresses, mobile numbers, physical addresses, dates of birth, occupations, and photos were exposed directly from backend databases.</li>
+<li class=""><strong>Key lesson:</strong> Patching an active endpoint does not prevent recurrence if legacy code paths survive in deployments or return through code regressions.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-tech-in-asia-singapore-2024">4. Tech in Asia (Singapore, 2024)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#4-tech-in-asia-singapore-2024" class="hash-link" aria-label="Direct link to 4. Tech in Asia (Singapore, 2024)" title="Direct link to 4. Tech in Asia (Singapore, 2024)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>What happened:</strong> A legacy, public-facing API endpoint belonging to Tech in Asia's Indonesian subsidiary lacked proper authorization logic to verify token permissions, allowing threat actors to incrementally scrape user IDs and email addresses.</li>
+<li class=""><strong>Impact:</strong> Personal data of approximately <strong>220,000 users</strong> was exfiltrated and offered for sale online. Singapore's <strong>PDPC</strong> (Personal Data Protection Commission) accepted a Voluntary Undertaking in August 2024 requiring Tech in Asia to deploy a centralized API gateway, rate limiting, alerting, and stricter code and QA controls, and later highlighted the case in the joint PDPC and CSA <em>Advisory on Data Protection Risks Arising from Insecure APIs</em>.</li>
+<li class=""><strong>Key lesson:</strong> Legacy endpoints outside a centralized API gateway bypass uniform token validation and traffic monitoring.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-starbucks-2019-test-soap-service-sqli-to-rce">5. Starbucks (2019: Test SOAP Service SQLi to RCE)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#5-starbucks-2019-test-soap-service-sqli-to-rce" class="hash-link" aria-label="Direct link to 5. Starbucks (2019: Test SOAP Service SQLi to RCE)" title="Direct link to 5. Starbucks (2019: Test SOAP Service SQLi to RCE)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>What happened:</strong> In HackerOne Report <code>#592400</code>, a researcher found an unauthenticated <strong>test <span class="term-tip" tabindex="0" data-tip="Simple Object Access Protocol: an older XML-based web service protocol commonly paired with a WSDL descriptor file.">SOAP</span> web service</strong> with an exposed <span class="term-tip" tabindex="0" data-tip="Web Services Description Language: an XML file that publicly lists every callable function and input parameter of a SOAP service.">WSDL</span> file on a non-standard port under <code>starbucks.com.cn</code>.</li>
+<li class=""><strong>How it was abused:</strong> Unsanitized XML parameters allowed <strong>Blind SQL Injection</strong> (injecting database commands without seeing direct database output), which escalated to <strong>Remote Code Execution (RCE)</strong> because the backend database ran with excessive system privileges, including <code>xp_cmdshell</code> (a Microsoft SQL Server feature that runs OS shell commands).</li>
+<li class=""><strong>Impact:</strong> Classified as <strong>Critical</strong> severity ($4,000 bounty) despite being labeled a "test" service.</li>
+<li class=""><strong>Key lesson:</strong> A "test" label does not reduce risk when the endpoint is publicly reachable and backed by privileged infrastructure.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-pinc-interactive-singapore-2019-2020">6. PINC Interactive (Singapore, 2019-2020)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#6-pinc-interactive-singapore-2019-2020" class="hash-link" aria-label="Direct link to 6. PINC Interactive (Singapore, 2019-2020)" title="Direct link to 6. PINC Interactive (Singapore, 2019-2020)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>What happened:</strong> A testing and staging database containing a mix of real customer personal data and dummy records lacked proper access controls, authentication hygiene, and device storage restrictions.</li>
+<li class=""><strong>Impact:</strong> Following public disclosure of leaked user records, Singapore's PDPC ruled that PINC Interactive breached the <strong>Protection Obligation</strong> and <strong>Accountability Obligation</strong> (<code>[2022] SGPDPC 1</code>), issuing a <strong>SGD 12,500</strong> financial penalty and binding remediation directions.</li>
+<li class=""><strong>Key lesson:</strong> Staging and testing systems containing real user data must enforce production-grade authentication and lifecycle cleanup.</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-6-disclosed-hackerone-reports-zombie-and-legacy-api-examples">Part 6: Disclosed HackerOne Reports: Zombie and Legacy API Examples<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-6-disclosed-hackerone-reports-zombie-and-legacy-api-examples" class="hash-link" aria-label="Direct link to Part 6: Disclosed HackerOne Reports: Zombie and Legacy API Examples" title="Direct link to Part 6: Disclosed HackerOne Reports: Zombie and Legacy API Examples" translate="no">​</a></h3>
+<p>Bug bounty disclosures consistently show how deprecated, beta, and legacy endpoints bypass modern security assumptions:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Target and Year</th><th>Report</th><th>What Failed</th><th>Security Impact</th></tr></thead><tbody><tr><td><strong>Bykea (2025)</strong></td><td><a href="https://hackerone.com/reports/3085742" target="_blank" rel="noopener noreferrer" class="">#3085742</a></td><td>Hardcoded legacy endpoint discovered in the Android app lacked ownership checks (IDOR)</td><td>Unauthorized access to other users' driver and trip details</td></tr><tr><td><strong>Vimeo (2016)</strong></td><td><a href="https://hackerone.com/reports/111386" target="_blank" rel="noopener noreferrer" class="">#111386</a></td><td>Legacy <code>oembed.json</code> API ignored modern video privacy restrictions ("Only me")</td><td>Enumeration of sequential video IDs exposed private video titles</td></tr><tr><td><strong>Khan Academy (2024-2025)</strong></td><td><a href="https://hackerone.com/reports/2846011" target="_blank" rel="noopener noreferrer" class="">#2846011</a></td><td>Legacy <code>Graphie-to-PNG</code> rendering service remained reachable with unsafe input handling</td><td>Cross-Site Scripting (XSS) through legacy service endpoint</td></tr><tr><td><strong>Shopify (2015)</strong></td><td><a href="https://hackerone.com/reports/98499" target="_blank" rel="noopener noreferrer" class="">#98499</a></td><td>Restricted <code>/admin/channels</code> beta API lacked proper app-level allowlist enforcement</td><td>Unauthorized third-party apps could invoke restricted beta endpoints</td></tr><tr><td><strong>HackerOne</strong></td><td><a href="https://hackerone.com/reports/1577940" target="_blank" rel="noopener noreferrer" class="">#1577940</a></td><td>Web login blocked banned/deleted users, while the API key auth path skipped account status checks</td><td>Banned user retained API access to their deleted account via existing API key</td></tr><tr><td><strong>HackerOne</strong></td><td><a href="https://hackerone.com/reports/3000510" target="_blank" rel="noopener noreferrer" class="">#3000510</a></td><td>Framework upgrade (Rails 6.1 to 7.1) changed JSON serialization behavior on <code>/reports/:id.json</code></td><td>Endpoint disclosed sensitive user attributes when a reporter summary existed</td></tr></tbody></table>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-7-6-steps-to-differentiate-zombie-apis-from-normal-ones">Part 7: 6 Steps to Differentiate Zombie APIs From Normal Ones<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-7-6-steps-to-differentiate-zombie-apis-from-normal-ones" class="hash-link" aria-label="Direct link to Part 7: 6 Steps to Differentiate Zombie APIs From Normal Ones" title="Direct link to Part 7: 6 Steps to Differentiate Zombie APIs From Normal Ones" translate="no">​</a></h3>
+<p>Both defenders auditing their own attack surface and authorized penetration testers follow a systematic six-step workflow to separate forgotten zombie endpoints from actively managed APIs:</p>
+<div class="diagram-container">
+<figure>
+<svg class="diagram-svg" viewBox="0 0 780 230" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="reconArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#3182ce"></path>
+    </marker>
+  </defs>
+  <rect x="20" y="20" width="220" height="82" rx="8" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.6"></rect>
+  <text x="130" y="45" text-anchor="middle" class="diagram-title">1. Map the Graveyard</text>
+  <text x="130" y="65" text-anchor="middle" class="diagram-text-muted">Subdomains, env splits, old hosts</text>
+  <text x="130" y="83" text-anchor="middle" class="diagram-text-muted">subfinder • amass • httpx • crt.sh</text>
+  <line x1="240" y1="61" x2="272" y2="61" stroke="#3182ce" stroke-width="1.6" marker-end="url(#reconArrow)"></line>
+  <rect x="280" y="20" width="220" height="82" rx="8" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.6"></rect>
+  <text x="390" y="45" text-anchor="middle" class="diagram-title">2. Dig Up Old Docs</text>
+  <text x="390" y="65" text-anchor="middle" class="diagram-text-muted">Old OpenAPI, Postman, Git</text>
+  <text x="390" y="83" text-anchor="middle" class="diagram-text-muted">Swagger • GitHub • gau • Wayback</text>
+  <line x1="500" y1="61" x2="532" y2="61" stroke="#3182ce" stroke-width="1.6" marker-end="url(#reconArrow)"></line>
+  <rect x="540" y="20" width="220" height="82" rx="8" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.6"></rect>
+  <text x="650" y="45" text-anchor="middle" class="diagram-title">3. Follow Client Trail</text>
+  <text x="650" y="65" text-anchor="middle" class="diagram-text-muted">Browser traffic &amp; JS bundles</text>
+  <text x="650" y="83" text-anchor="middle" class="diagram-text-muted">DevTools • Burp • APK/JS grep</text>
+  <path d="M 650 102 L 650 118 L 130 118 L 130 128" fill="none" stroke="#3182ce" stroke-width="1.6" marker-end="url(#reconArrow)"></path>
+  <rect x="20" y="135" width="220" height="82" rx="8" fill="#feebc8" stroke="#dd6b20" stroke-width="1.6"></rect>
+  <text x="130" y="160" text-anchor="middle" class="diagram-title">4. Hunt Hidden Routes</text>
+  <text x="130" y="180" text-anchor="middle" class="diagram-text-muted">Version fuzzing &amp; HTTP verbs</text>
+  <text x="130" y="198" text-anchor="middle" class="diagram-text-muted">/v1 /beta • ffuf • Kiterunner</text>
+  <line x1="240" y1="176" x2="272" y2="176" stroke="#3182ce" stroke-width="1.6" marker-end="url(#reconArrow)"></line>
+  <rect x="280" y="135" width="220" height="82" rx="8" fill="#feebc8" stroke="#dd6b20" stroke-width="1.6"></rect>
+  <text x="390" y="160" text-anchor="middle" class="diagram-title">5. Living vs. Listed</text>
+  <text x="390" y="180" text-anchor="middle" class="diagram-text-muted">Diff live surface vs. official docs</text>
+  <text x="390" y="198" text-anchor="middle" class="diagram-text-muted">Observed Routes - Documented</text>
+  <line x1="500" y1="176" x2="532" y2="176" stroke="#3182ce" stroke-width="1.6" marker-end="url(#reconArrow)"></line>
+  <rect x="540" y="135" width="220" height="82" rx="8" fill="#fff5f5" stroke="#e53e3e" stroke-width="1.6"></rect>
+  <text x="650" y="160" text-anchor="middle" class="diagram-title" fill="#c53030">6. Confirm the Zombie</text>
+  <text x="650" y="180" text-anchor="middle" class="diagram-text-muted">Verify live state &amp; control drift</text>
+  <text x="650" y="198" text-anchor="middle" class="diagram-text-muted">Auth gaps • missing WAF/headers</text>
+</svg>
+<figcaption class="diagram-caption"><strong>Fig 1.2:</strong> Six-step methodology to discover, compare, and confirm Zombie API endpoints.</figcaption>
+</figure>
+</div>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-1-map-the-graveyard-host-and-environment-enumeration">Step 1: Map the Graveyard (Host and Environment Enumeration)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#step-1-map-the-graveyard-host-and-environment-enumeration" class="hash-link" aria-label="Direct link to Step 1: Map the Graveyard (Host and Environment Enumeration)" title="Direct link to Step 1: Map the Graveyard (Host and Environment Enumeration)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Discover subdomains and API hosts:</strong> Enumerate every hostname tied to the organization rather than stopping at the primary <code>api.target.com</code> host.</li>
+<li class=""><strong>Identify environments separately:</strong> Separate findings into <code>production</code>, <code>staging</code>, <code>testing/QA</code>, <code>dev</code>, and <code>legacy</code> hosts (such as <code>staging-api.*</code>, <code>uat.*</code>, <code>old-api.*</code>, <code>v1-api.*</code>).</li>
+<li class=""><strong>Look for old API-specific domains and non-standard ports:</strong> Check retired brand domains, acquired subsidiaries, and direct IP or port exposures that bypass the main CDN or WAF.</li>
+<li class=""><strong>Tools:</strong> <code>subfinder</code> and <code>amass</code> (passive subdomain discovery), <code>httpx</code> (probing which hosts still respond over HTTP/HTTPS), and <span class="term-tip" tabindex="0" data-tip="Certificate Transparency logs record every public SSL/TLS certificate issued for a domain, revealing internal, staging, and legacy subdomains."><code>crt.sh</code></span> (Certificate Transparency logs).</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-2-dig-up-the-old-docs-artifact-and-history-discovery">Step 2: Dig Up the Old Docs (Artifact and History Discovery)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#step-2-dig-up-the-old-docs-artifact-and-history-discovery" class="hash-link" aria-label="Direct link to Step 2: Dig Up the Old Docs (Artifact and History Discovery)" title="Direct link to Step 2: Dig Up the Old Docs (Artifact and History Discovery)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Search for Swagger and OpenAPI specs:</strong> Check common specification paths (<code>/swagger.json</code>, <code>/swagger-ui.html</code>, <code>/v2/api-docs</code>, <code>/openapi.yaml</code>) across all discovered hosts.</li>
+<li class=""><strong>Inspect old Postman collections and Git repositories:</strong> Public repositories, commit histories, Gists, and archived workspace exports often preserve deprecated routes and sample payloads long after they leave production portals.</li>
+<li class=""><strong>Compare deprecated versions against current docs:</strong> Diff <code>/v1/</code> or <code>/v2/</code> schemas against current <code>/v3/</code> documentation to list endpoints removed from docs without being removed from servers.</li>
+<li class=""><strong>Tools:</strong> Swagger/OpenAPI viewers, Postman, GitHub code and commit search, <code>gau</code> (GetAllUrls), and the Wayback Machine (<code>waybackurls</code>), which store historical snapshots of URLs previously crawled on the internet.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-3-follow-the-client-trail-runtime-and-bundle-analysis">Step 3: Follow the Client Trail (Runtime and Bundle Analysis)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#step-3-follow-the-client-trail-runtime-and-bundle-analysis" class="hash-link" aria-label="Direct link to Step 3: Follow the Client Trail (Runtime and Bundle Analysis)" title="Direct link to Step 3: Follow the Client Trail (Runtime and Bundle Analysis)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Inspect browser network requests:</strong> Monitor HTTP requests generated by older web UI workflows, admin tabs, and fallback pages via browser DevTools or an intercepting proxy (such as Burp Suite).</li>
+<li class=""><strong>Search JavaScript bundles for API routes:</strong> Parse <code>.js</code> bundles and exposed <code>.js.map</code> source maps (debug files that reconstruct original readable code) for hardcoded paths such as <code>/api/</code>, <code>/v1/</code>, <code>/internal/</code>, or <code>/legacy/</code>.</li>
+<li class=""><strong>Check older mobile or client binaries:</strong> Unpack Android <code>.apk</code> or iOS <code>.ipa</code> files, or compare older app versions, to spot hardcoded legacy endpoints that modern clients no longer call.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-4-hunt-hidden-endpoints-active-route-and-method-probing">Step 4: Hunt Hidden Endpoints (Active Route and Method Probing)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#step-4-hunt-hidden-endpoints-active-route-and-method-probing" class="hash-link" aria-label="Direct link to Step 4: Hunt Hidden Endpoints (Active Route and Method Probing)" title="Direct link to Step 4: Hunt Hidden Endpoints (Active Route and Method Probing)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Version and prefix fuzzing:</strong> Probe unreferenced version paths (<code>/api/v1/</code>, <code>/api/v2/</code>, <code>/api/beta/</code>, <code>/test/</code>, <code>/soap/</code>) using API-aware wordlists with automated fuzzing tools (<code>ffuf</code>, <code>Kiterunner</code>) that send candidate paths in bulk and observe which ones respond.</li>
+<li class=""><strong>Test alternate HTTP methods and formats:</strong> An endpoint documented only for <code>GET</code> may still accept <code>POST</code>, <code>PUT</code>, or <code>DELETE</code>, or respond to <code>.json</code>, <code>.xml</code>, or <code>?wsdl</code> suffixes.</li>
+<li class=""><strong>Check historical parameters:</strong> Test legacy parameters removed from frontend forms that remain bound in backend controllers.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-5-compare-the-living-and-the-listed-inventory-diffing">Step 5: Compare the Living and the Listed (Inventory Diffing)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#step-5-compare-the-living-and-the-listed-inventory-diffing" class="hash-link" aria-label="Direct link to Step 5: Compare the Living and the Listed (Inventory Diffing)" title="Direct link to Step 5: Compare the Living and the Listed (Inventory Diffing)" translate="no">​</a></h4>
+<ul>
+<li class="">Build two lists and compute their difference:
+<ul>
+<li class=""><strong>The Listed (Official Inventory):</strong> Endpoints present in current OpenAPI specs, API Gateway route tables, and active security testing scopes.</li>
+<li class=""><strong>The Living (Observed Surface):</strong> Endpoints returning active responses from Steps 1 through 4 plus runtime server and load-balancer access logs.</li>
+</ul>
+</li>
+<li class="">Any endpoint present in <strong>The Living</strong> but absent from <strong>The Listed</strong> is a candidate <strong>Zombie</strong> or <strong>Shadow</strong> API. If it reflects an older version, deprecated feature, or retired environment, classify it as a <strong>Zombie API</strong>.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-6-confirm-the-zombie-behavioral-verification">Step 6: Confirm the Zombie (Behavioral Verification)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#step-6-confirm-the-zombie-behavioral-verification" class="hash-link" aria-label="Direct link to Step 6: Confirm the Zombie (Behavioral Verification)" title="Direct link to Step 6: Confirm the Zombie (Behavioral Verification)" translate="no">​</a></h4>
+<p>Verify that the discovered endpoint is genuinely an unmaintained live endpoint rather than a generic fallback page or retired stub:</p>
+<ul>
+<li class=""><strong>Live response check:</strong> Confirm it returns real application responses (<code>200 OK</code>, structured validation errors, or database-backed JSON/XML) instead of <code>404 Not Found</code> (does not exist) or <code>410 Gone</code> (explicitly marked permanently retired).</li>
+<li class=""><strong>Control drift check:</strong> Compare its HTTP headers and behavior against a known active <code>/v2/</code> endpoint:
+<ul>
+<li class="">Are modern security headers, WAF signatures, or <code>X-RateLimit-*</code> rate-limiting headers missing?</li>
+<li class="">Does it run an older web server or framework fingerprint?</li>
+<li class="">Does it omit authorization, token scope checks, or field filtering enforced on active endpoints?</li>
+</ul>
+</li>
+<li class=""><strong>Safe verification rule:</strong> In authorized audits or bug bounty engagements, stop once impact is safely proven and never bulk-scrape personal data or run destructive payloads.</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-8-the-defense-side-governing-the-full-api-lifecycle">Part 8: The Defense Side: Governing the Full API Lifecycle<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-8-the-defense-side-governing-the-full-api-lifecycle" class="hash-link" aria-label="Direct link to Part 8: The Defense Side: Governing the Full API Lifecycle" title="Direct link to Part 8: The Defense Side: Governing the Full API Lifecycle" translate="no">​</a></h3>
+<p>The core defensive rule presented in the session is straightforward:</p>
+<blockquote>
+<p><mark><strong>Every endpoint needs an owner, an expiry date, and a retirement plan.</strong></mark></p>
+</blockquote>
+<div class="diagram-container">
+<figure>
+<svg class="diagram-svg" viewBox="0 0 780 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="defArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2b6cb0"></path>
+    </marker>
+  </defs>
+  <rect x="15" y="25" width="135" height="125" rx="8" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.6"></rect>
+  <text x="82" y="52" text-anchor="middle" class="diagram-title">1. Register</text>
+  <text x="82" y="76" text-anchor="middle" class="diagram-text-muted">Add to API inventory</text>
+  <text x="82" y="94" text-anchor="middle" class="diagram-text-muted">&amp; assign owner</text>
+  <text x="82" y="118" text-anchor="middle" class="diagram-text-muted">Route via Gateway</text>
+  <line x1="150" y1="87" x2="168" y2="87" stroke="#2b6cb0" stroke-width="1.6" marker-end="url(#defArrow)"></line>
+  <rect x="172" y="25" width="135" height="125" rx="8" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.6"></rect>
+  <text x="239" y="52" text-anchor="middle" class="diagram-title">2. Monitor</text>
+  <text x="239" y="76" text-anchor="middle" class="diagram-text-muted">Track traffic volume,</text>
+  <text x="239" y="94" text-anchor="middle" class="diagram-text-muted">clients &amp; auth errors</text>
+  <text x="239" y="118" text-anchor="middle" class="diagram-text-muted">Uniform env controls</text>
+  <line x1="307" y1="87" x2="325" y2="87" stroke="#2b6cb0" stroke-width="1.6" marker-end="url(#defArrow)"></line>
+  <rect x="329" y="25" width="135" height="125" rx="8" fill="#feebc8" stroke="#dd6b20" stroke-width="1.6"></rect>
+  <text x="396" y="52" text-anchor="middle" class="diagram-title">3. Sunset</text>
+  <text x="396" y="76" text-anchor="middle" class="diagram-text-muted">Set expiry date &amp;</text>
+  <text x="396" y="94" text-anchor="middle" class="diagram-text-muted">RFC 8594 headers</text>
+  <text x="396" y="118" text-anchor="middle" class="diagram-text-muted">Migrate old clients</text>
+  <line x1="464" y1="87" x2="482" y2="87" stroke="#2b6cb0" stroke-width="1.6" marker-end="url(#defArrow)"></line>
+  <rect x="486" y="25" width="135" height="125" rx="8" fill="#fff5f5" stroke="#e53e3e" stroke-width="1.6"></rect>
+  <text x="553" y="52" text-anchor="middle" class="diagram-title" fill="#c53030">4. Retire</text>
+  <text x="553" y="76" text-anchor="middle" class="diagram-text-muted">Remove DNS, route,</text>
+  <text x="553" y="94" text-anchor="middle" class="diagram-text-muted">container &amp; keys</text>
+  <text x="553" y="118" text-anchor="middle" class="diagram-text-muted">Return 410 Gone</text>
+  <line x1="621" y1="87" x2="639" y2="87" stroke="#2b6cb0" stroke-width="1.6" marker-end="url(#defArrow)"></line>
+  <rect x="643" y="25" width="122" height="125" rx="8" fill="#edf2f7" stroke="#4a5568" stroke-width="1.6"></rect>
+  <text x="704" y="52" text-anchor="middle" class="diagram-title">5. Audit</text>
+  <text x="704" y="76" text-anchor="middle" class="diagram-text-muted">Continuous discovery</text>
+  <text x="704" y="94" text-anchor="middle" class="diagram-text-muted">&amp; inventory diff</text>
+  <text x="704" y="118" text-anchor="middle" class="diagram-text-muted">Verify zero zombies</text>
+</svg>
+<figcaption class="diagram-caption"><strong>Fig 1.3:</strong> End-to-end API lifecycle governance preventing deprecated endpoints from becoming zombies.</figcaption>
+</figure>
+</div>
+<ol>
+<li class=""><strong>Maintain an API Inventory:</strong>
+<ul>
+<li class="">Maintain a living catalog combining CI/CD OpenAPI specs with runtime traffic discovery at the API gateway so no undocumented host, version, or route escapes tracking.</li>
+</ul>
+</li>
+<li class=""><strong>Assign an Owner:</strong>
+<ul>
+<li class="">Require explicit owner metadata (engineering team, repository, and on-call contact) for every endpoint before deployment. If nobody owns an endpoint, nobody is accountable for shutting it down.</li>
+</ul>
+</li>
+<li class=""><strong>Set a Sunset Date:</strong>
+<ul>
+<li class="">Define a mandatory retirement timeline whenever a replacement version launches. Emit standard <code>Deprecation</code> and <code>Sunset</code> HTTP headers (<span class="term-tip" tabindex="0" data-tip="RFC 8594 defines standard HTTP response headers (Sunset and Deprecation) so servers can announce the exact date an API endpoint will stop working.">RFC 8594</span>) and notify consumers ahead of the cutoff.</li>
+</ul>
+</li>
+<li class=""><strong>Monitor API Usage:</strong>
+<ul>
+<li class="">Track request counts, client versions, and source IPs hitting deprecated versions. Identify which legacy mobile apps or partners still rely on an old route, migrate them, and wait for traffic to reach zero before cutoff while alerting immediately on sudden spikes to dormant routes.</li>
+</ul>
+</li>
+<li class=""><strong>Automate Retirement:</strong>
+<ul>
+<li class="">Automate decommissioning in infrastructure-as-code and API gateways: return <code>410 Gone</code> (an HTTP status code signaling permanent removal) at the gateway, delete DNS records, tear down containers/VMs, and revoke legacy API keys and database credentials.</li>
+</ul>
+</li>
+<li class=""><strong>Secure Every Environment:</strong>
+<ul>
+<li class="">Apply authentication, authorization, and network restrictions (VPN, IP allowlists, and <span class="term-tip" tabindex="0" data-tip="Mutual TLS: encrypted connections where both the client service and the server verify cryptographic certificates before exchanging data.">mutual TLS / mTLS</span>) across staging, QA, and test environments. Never expose test endpoints publicly without controls, never seed non-production databases with live customer personal data, and restrict production database access exclusively to verified active services.</li>
+</ul>
+</li>
+<li class=""><strong>Audit Continuously:</strong>
+<ul>
+<li class="">Run scheduled external attack-surface discovery (<code>subfinder</code>, <code>httpx</code>, and certificate transparency checks) and automated regression security tests so retired endpoints remain permanently disabled and previously patched vulnerabilities cannot reappear.</li>
+</ul>
+</li>
+</ol>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>tip</div><div class="admonitionContent_BuS1"><p><strong>Quick Defensive Rule:</strong> If a service is no longer owned, documented, or patched, <strong>block its gateway route and sever its database credentials first</strong> instead of waiting for a complete code rewrite before removing exposure.</p></div></div>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="session-2-identity-under-attack---advanced-authentication-abuse-in-microsoft-entra-id-by-akhshay-t-p">Session 2: "Identity Under Attack - Advanced Authentication Abuse in Microsoft Entra ID" by Akhshay T P<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#session-2-identity-under-attack---advanced-authentication-abuse-in-microsoft-entra-id-by-akhshay-t-p" class="hash-link" aria-label="Direct link to Session 2: &quot;Identity Under Attack - Advanced Authentication Abuse in Microsoft Entra ID&quot; by Akhshay T P" title="Direct link to Session 2: &quot;Identity Under Attack - Advanced Authentication Abuse in Microsoft Entra ID&quot; by Akhshay T P" translate="no">​</a></h2>
+<p>The second session examined how attackers have shifted away from fragile reverse-proxy cookie phishing toward abusing legitimate OAuth 2.0 grants, token scopes, first-party client families, and device-bound Primary Refresh Tokens (PRTs) inside <strong>Microsoft Entra ID</strong>, and how defenders enforce layered policy and token revocation controls to stop them.</p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-1-first-principles-microsoft-sso-and-why-identity-is-the-perimeter">Part 1: First Principles: Microsoft SSO and Why Identity Is the Perimeter<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-1-first-principles-microsoft-sso-and-why-identity-is-the-perimeter" class="hash-link" aria-label="Direct link to Part 1: First Principles: Microsoft SSO and Why Identity Is the Perimeter" title="Direct link to Part 1: First Principles: Microsoft SSO and Why Identity Is the Perimeter" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-what-an-identity-provider-idp-and-single-sign-on-sso-do">1. What an Identity Provider (IdP) and Single Sign-On (SSO) Do<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#1-what-an-identity-provider-idp-and-single-sign-on-sso-do" class="hash-link" aria-label="Direct link to 1. What an Identity Provider (IdP) and Single Sign-On (SSO) Do" title="Direct link to 1. What an Identity Provider (IdP) and Single Sign-On (SSO) Do" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Before SSO:</strong> If an organization ran 20 separate web tools (email, file storage, chat, cloud console, HR portal), every tool had to store and verify its own username and password database.</li>
+<li class=""><strong>With Single Sign-On (SSO):</strong> All 20 applications outsource login verification to one central authority called an <strong>Identity Provider (IdP)</strong>.</li>
+<li class=""><strong>Microsoft Entra ID</strong> (formerly known as Azure Active Directory) is Microsoft's cloud IdP. When a user signs into Microsoft 365 or a connected corporate app, their login is processed by Microsoft's <span class="term-tip" tabindex="0" data-tip="Microsoft's Security Token Service (ESTS) at login.microsoftonline.com is the backend authentication engine that verifies user credentials, MFA, and device checks, then issues the session cookies and signed OAuth tokens trusted across Microsoft 365 and enterprise apps."><strong>Security Token Service (<code>ESTS</code>)</strong></span> at <code>login.microsoftonline.com</code>.</li>
+<li class=""><strong>How connected apps trust ESTS:</strong> Applications such as Exchange Online (email), SharePoint and OneDrive (files), Microsoft Teams (chat), Azure Resource Manager (cloud infrastructure), Intune (device management), and third-party SaaS apps connected through <span class="term-tip" tabindex="0" data-tip="OpenID Connect (OIDC) and Security Assertion Markup Language (SAML) are standard authentication protocols that let external applications trust signed login proofs issued by a central Identity Provider."><strong>OIDC or SAML</strong></span> never see the user's password. They simply trust the signed tokens and session proofs issued by <code>ESTS</code>.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-phish-the-idp-own-the-network">2. "Phish the IdP, Own the Network"<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#2-phish-the-idp-own-the-network" class="hash-link" aria-label="Direct link to 2. &quot;Phish the IdP, Own the Network&quot;" title="Direct link to 2. &quot;Phish the IdP, Own the Network&quot;" translate="no">​</a></h4>
+<ul>
+<li class=""><mark>Because every cloud workload and connected SaaS application delegates trust to the Identity Provider, compromising a single Entra ID session bypasses traditional network boundaries entirely.</mark></li>
+<li class="">An attacker who captures valid Entra ID authentication proofs does not need VPN access or firewall exploits to move laterally. Directly from the public internet, they gain access to mail, internal files, Teams chats, cloud infrastructure, and federated enterprise apps within the permissions of that compromised identity.</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-2-why-cookie-phishing-aitm--evilginx-hit-hard-limits">Part 2: Why Cookie Phishing (AiTM / Evilginx) Hit Hard Limits<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-2-why-cookie-phishing-aitm--evilginx-hit-hard-limits" class="hash-link" aria-label="Direct link to Part 2: Why Cookie Phishing (AiTM / Evilginx) Hit Hard Limits" title="Direct link to Part 2: Why Cookie Phishing (AiTM / Evilginx) Hit Hard Limits" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-how-adversary-in-the-middle-aitm-cookie-phishing-works">1. How Adversary-in-the-Middle (AiTM) Cookie Phishing Works<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#1-how-adversary-in-the-middle-aitm-cookie-phishing-works" class="hash-link" aria-label="Direct link to 1. How Adversary-in-the-Middle (AiTM) Cookie Phishing Works" title="Direct link to 1. How Adversary-in-the-Middle (AiTM) Cookie Phishing Works" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Mechanism:</strong> Frameworks such as <strong>Evilginx</strong> run a reverse proxy on an attacker-owned lookalike domain (for example, <code>login.attacker-domain.com</code>) that sits between the victim's browser and <code>login.microsoftonline.com</code>.</li>
+<li class=""><strong>How phishlets work:</strong> A <strong>phishlet</strong> is the configuration template telling Evilginx which URLs, HTML elements, and HTTP headers to rewrite in real time as traffic passes through.</li>
+<li class=""><strong>What it steals:</strong> As the victim types their password and approves basic MFA (such as an SMS code or push notification) on the fake domain, Evilginx forwards everything to Microsoft, captures the resulting session cookies (<span class="term-tip" tabindex="0" data-tip="Entra Security Token Service browser cookies: ESTSAUTH maintains an active browser sign-in session, while ESTSAUTHPERSISTENT persists the session across browser restarts."><code>ESTSAUTH</code> and <code>ESTSAUTHPERSISTENT</code></span>), and replays those cookies inside the attacker's browser.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-why-cookie-phishing-is-failing-against-hardened-tenants">2. Why Cookie Phishing Is Failing Against Hardened Tenants<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#2-why-cookie-phishing-is-failing-against-hardened-tenants" class="hash-link" aria-label="Direct link to 2. Why Cookie Phishing Is Failing Against Hardened Tenants" title="Direct link to 2. Why Cookie Phishing Is Failing Against Hardened Tenants" translate="no">​</a></h4>
+<p>Cookie phishing had a strong run, yet three technical barriers have turned it into a fragile and noisy attack path:</p>
+<ol>
+<li class=""><strong>Heavy, fragile infrastructure:</strong>
+<ul>
+<li class="">Attackers must maintain proxy servers, DNS records, SSL/TLS certificates, domain reputation, and custom phishlets.</li>
+<li class="">Whenever Microsoft updates frontend JavaScript, form fields, or authentication routes, phishlets break mid-campaign.</li>
+</ul>
+</li>
+<li class=""><strong>Origin binding is the kill shot (multiple cryptographic layers):</strong>
+<ul>
+<li class=""><strong>FIDO2 / WebAuthn / Passkeys:</strong> Modern hardware security keys and platform passkeys verify the browser's genuine domain (<span class="term-tip" tabindex="0" data-tip="Relying Party ID: the exact domain name (such as login.microsoftonline.com) checked by the browser and FIDO2 authenticator before signing an authentication challenge."><code>RP ID = login.microsoftonline.com</code></span>) inside the hardware and browser stack. When the victim lands on <code>login.attacker-domain.com</code>, the domain mismatch causes the authenticator to refuse signing a valid proof for Microsoft.</li>
+<li class=""><strong>Certificate-Based Authentication (CBA) and Device/Token Binding:</strong> Client certificates over mutual TLS and hardware-bound <span class="term-tip" tabindex="0" data-tip="Proof-of-Possession requires the sender of a request to prove it controls a private cryptographic key bound to the session, rather than relying only on a copyable bearer cookie.">proof-of-possession</span> checks tie authentication to the genuine TLS channel and legitimate device rather than portable bearer cookies.</li>
+</ul>
+</li>
+<li class=""><strong>The proxy itself gives it away:</strong>
+<ul>
+<li class="">Microsoft's sign-in pages run client-side detection scripts and check <span class="term-tip" tabindex="0" data-tip="TLS/JA3 fingerprinting inspects the cryptographic parameters of a client's TLS handshake to distinguish genuine browsers from reverse proxies or automation scripts.">TLS fingerprints</span>, proxy IP reputation, HTTP header rewrites, and host mismatches. Reverse-proxy traffic frequently reveals itself before usable cookies are ever issued.</li>
+</ul>
+</li>
+</ol>
+<div class="diagram-container">
+<figure>
+<svg class="diagram-svg" viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="eArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4a5568"></path>
+    </marker>
+    <marker id="eArrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e53e3e"></path>
+    </marker>
+  </defs>
+  <rect x="15" y="15" width="750" height="88" rx="8" fill="#fff5f5" stroke="#feb2b2" stroke-width="1.5"></rect>
+  <text x="30" y="36" class="diagram-title" fill="#c53030">Legacy Path: AiTM Reverse Proxy (Cookie Phishing)</text>
+  <rect x="30" y="48" width="170" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0"></rect>
+  <text x="115" y="67" text-anchor="middle" class="diagram-text">Victim Browser</text>
+  <text x="115" y="82" text-anchor="middle" class="diagram-text-muted">Visits evil-login.com</text>
+  <line x1="200" y1="69" x2="232" y2="69" stroke="#e53e3e" stroke-width="1.6" marker-end="url(#eArrowRed)"></line>
+  <rect x="240" y="48" width="180" height="42" rx="6" fill="#ffffff" stroke="#feb2b2"></rect>
+  <text x="330" y="67" text-anchor="middle" class="diagram-text">Evilginx Reverse Proxy</text>
+  <text x="330" y="82" text-anchor="middle" class="diagram-text-muted">Domain / TLS mismatch</text>
+  <line x1="420" y1="69" x2="452" y2="69" stroke="#e53e3e" stroke-width="1.6" marker-end="url(#eArrowRed)"></line>
+  <rect x="460" y="48" width="290" height="42" rx="6" fill="#fed7d7" stroke="#e53e3e"></rect>
+  <text x="605" y="67" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#9b2c2c">BLOCKED BY ORIGIN BINDING</text>
+  <text x="605" y="82" text-anchor="middle" class="diagram-text-muted">FIDO2 / CBA fails + Proxy telemetry flagged</text>
+  <rect x="15" y="118" width="750" height="88" rx="8" fill="#ebf8ff" stroke="#bee3f8" stroke-width="1.5"></rect>
+  <text x="30" y="139" class="diagram-title" fill="#2b6cb0">Modern Shift: Token-Based Phishing (Device Code / ConsentFix)</text>
+  <rect x="30" y="151" width="170" height="42" rx="6" fill="#ffffff" stroke="#bee3f8"></rect>
+  <text x="115" y="170" text-anchor="middle" class="diagram-text">Victim Browser</text>
+  <text x="115" y="185" text-anchor="middle" class="diagram-text-muted">Real microsoft.com URL</text>
+  <line x1="200" y1="172" x2="232" y2="172" stroke="#4a5568" stroke-width="1.6" marker-end="url(#eArrow)"></line>
+  <rect x="240" y="151" width="220" height="42" rx="6" fill="#ffffff" stroke="#3182ce"></rect>
+  <text x="350" y="170" text-anchor="middle" class="diagram-text">Genuine Entra ID (ESTS)</text>
+  <text x="350" y="185" text-anchor="middle" class="diagram-text-muted">FIDO2 / Passkey succeeds natively</text>
+  <line x1="460" y1="172" x2="492" y2="172" stroke="#4a5568" stroke-width="1.6" marker-end="url(#eArrow)"></line>
+  <rect x="500" y="151" width="250" height="42" rx="6" fill="#feebc8" stroke="#dd6b20"></rect>
+  <text x="625" y="170" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#9c4221">OAuth Tokens Captured</text>
+  <text x="625" y="185" text-anchor="middle" class="diagram-text-muted">Access + Refresh Token (No proxy needed)</text>
+</svg>
+<figcaption class="diagram-caption"><strong>Fig 2.1:</strong> Why AiTM reverse-proxy cookie phishing fails under origin binding, driving attackers toward native OAuth token-based flows.</figcaption>
+</figure>
+</div>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-3-skipping-cookies-moving-to-token-based-authentication">Part 3: Skipping Cookies: Moving to Token-Based Authentication<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-3-skipping-cookies-moving-to-token-based-authentication" class="hash-link" aria-label="Direct link to Part 3: Skipping Cookies: Moving to Token-Based Authentication" title="Direct link to Part 3: Skipping Cookies: Moving to Token-Based Authentication" translate="no">​</a></h3>
+<p>To bypass proxy detection and origin binding, attackers skip capturing browser cookies (<code>ESTSAUTH</code>) during initial access and target <strong>OAuth 2.0 tokens</strong> minted directly on Microsoft's real sign-in domain.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-the-four-core-oauth-primitives">1. The Four Core OAuth Primitives<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#1-the-four-core-oauth-primitives" class="hash-link" aria-label="Direct link to 1. The Four Core OAuth Primitives" title="Direct link to 1. The Four Core OAuth Primitives" translate="no">​</a></h4>
+<p>Before looking at token attacks, understand the four pieces inside every OAuth 2.0 flow:</p>
+<ol>
+<li class=""><strong>Access Token (<span class="term-tip" tabindex="0" data-tip="JSON Web Token: a digitally signed, compact text token carrying JSON key-value statements (called claims) about the user, target API, and permitted actions.">JWT</span>):</strong>
+<ul>
+<li class="">A short-lived signed token (typically valid for 60 to 90 minutes unless revoked earlier) sent inside HTTP <code>Authorization: Bearer &lt;token&gt;</code> headers to read or write data through an API.</li>
+</ul>
+</li>
+<li class=""><strong>Refresh Token:</strong>
+<ul>
+<li class="">A longer-lived secret issued alongside an Access Token (when the <code>offline_access</code> scope is requested) so a client can quietly ask Entra ID for fresh Access Tokens after the current one expires, without asking the user to sign in again.</li>
+</ul>
+</li>
+<li class=""><strong>Resource (<code>aud</code> or Audience):</strong>
+<ul>
+<li class=""><mark><strong>Resource defines the boundary.</strong></mark> Every Access Token states which exact backend API is allowed to accept it, stored inside the <code>aud</code> (Audience) claim. For example, a token issued for Microsoft Graph (<code>https://graph.microsoft.com</code>, Microsoft's unified API for reading mail, files, Teams, and directory users) cannot be replayed directly against Azure Resource Manager (<code>https://management.azure.com</code>).</li>
+</ul>
+</li>
+<li class=""><strong>Scope (<code>scp</code>):</strong>
+<ul>
+<li class=""><mark><strong>Scope defines what you can do inside that boundary.</strong></mark> Inside the selected Resource, scopes specify exact permitted actions, such as <code>User.Read</code> (read user profile), <code>Mail.ReadWrite</code> (read and modify emails), <code>Files.Read.All</code> (read files), or <code>Directory.Read.All</code> (read directory structure).</li>
+</ul>
+</li>
+</ol>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-entra-scopes-vs-app-scopes">2. Entra Scopes vs. App Scopes<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#2-entra-scopes-vs-app-scopes" class="hash-link" aria-label="Direct link to 2. Entra Scopes vs. App Scopes" title="Direct link to 2. Entra Scopes vs. App Scopes" translate="no">​</a></h4>
+<p>Microsoft Entra ID separates platform-wide resource scopes from application-specific scopes and app roles:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Category</th><th>What It Governs</th><th>Token Claim and Example</th><th>Control Boundary</th></tr></thead><tbody><tr><td><strong>Entra / Microsoft Resource Scopes</strong></td><td>Delegated permissions inside Microsoft's own directory, Graph, and M365 APIs</td><td><code>scp</code> claim (for example, <code>User.Read</code>, <code>Mail.Read</code>, <code>Directory.Read.All</code>)</td><td>Bounded by <strong>both</strong> the consented scope and what the signed-in user is allowed to access</td></tr><tr><td><strong>App Scopes (Custom Delegated Scopes)</strong></td><td>Fine-grained permissions exposed by a specific enterprise or custom application</td><td><code>scp</code> claim on a custom app URI (for example, <code>api://&lt;app-id&gt;/Records.Read</code>)</td><td>Bounded strictly inside that specific application's API endpoints</td></tr><tr><td><strong>Application Permissions (App Roles)</strong></td><td>Non-interactive daemon or background service permissions with no human user signed in</td><td><code>roles</code> claim issued via client credentials (<code>Mail.Read</code> app-only)</td><td>Tenant-wide or resource-wide access across all users, always requiring Admin consent</td></tr></tbody></table>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-4-foci-family-of-client-ids">Part 4: FOCI (Family of Client IDs)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-4-foci-family-of-client-ids" class="hash-link" aria-label="Direct link to Part 4: FOCI (Family of Client IDs)" title="Direct link to Part 4: FOCI (Family of Client IDs)" translate="no">​</a></h3>
+<p>Every registered application in Entra ID has a unique identifier called a <strong>Client ID</strong>. Microsoft divides applications into <strong>first-party</strong> apps (built and trusted by Microsoft itself, such as Microsoft Office, Teams, Edge, and Azure CLI) and <strong>third-party</strong> apps (external vendor or custom apps). When an attacker obtains a Refresh Token for a single Microsoft app, <strong>FOCI</strong> lets them pivot across other Microsoft services:</p>
+<ul>
+<li class=""><strong>What FOCI is:</strong> <mark><strong>Family of Client IDs (FOCI)</strong> is a Microsoft Entra ID trust grouping in which multiple first-party Microsoft client applications share the same Refresh Token family (<code>FamilyId</code>).</mark></li>
+<li class=""><strong>Why Microsoft built it:</strong> So a user who signs into one Microsoft app (such as Outlook or Word) does not have to repeat interactive sign-in and MFA prompts inside other Microsoft first-party apps (such as Teams or OneDrive).</li>
+<li class=""><strong>How attackers abuse it step by step:</strong>
+<ol>
+<li class="">The attacker obtains a Refresh Token issued for one FOCI-member client ID (such as <code>Microsoft Office</code> or <code>Azure CLI</code>), even if the initial Access Token only covered a narrow Resource.</li>
+<li class="">The attacker sends that exact Refresh Token back to Entra ID's <code>/oauth2/v2.0/token</code> endpoint while specifying a <strong>different FOCI-member <code>client_id</code></strong> and requesting a <strong>different <code>scope</code> or <code>resource</code></strong> (such as Exchange mail, Teams messages, SharePoint files, or Microsoft Graph directory data).</li>
+<li class="">Because both apps belong to the same family, Entra ID issues new Access Tokens for those additional Microsoft services in the background without prompting the user or triggering a new interactive MFA check.</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-5-device-code-phishing-graphspy-and-the-15-minute-clock-problem">Part 5: Device Code Phishing, GraphSpy, and the 15-Minute Clock Problem<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-5-device-code-phishing-graphspy-and-the-15-minute-clock-problem" class="hash-link" aria-label="Direct link to Part 5: Device Code Phishing, GraphSpy, and the 15-Minute Clock Problem" title="Direct link to Part 5: Device Code Phishing, GraphSpy, and the 15-Minute Clock Problem" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-device-code-phishing-abusing-input-constrained-flows">1. Device Code Phishing (Abusing Input-Constrained Flows)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#1-device-code-phishing-abusing-input-constrained-flows" class="hash-link" aria-label="Direct link to 1. Device Code Phishing (Abusing Input-Constrained Flows)" title="Direct link to 1. Device Code Phishing (Abusing Input-Constrained Flows)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Why the Device Authorization Grant (<span class="term-tip" tabindex="0" data-tip="RFC 8628 is the OAuth 2.0 Device Authorization Grant standard designed so devices without keyboards or browsers can ask users to sign in from another device.">RFC 8628</span>) exists:</strong>
+<ul>
+<li class="">Some devices have <strong>input constraints</strong>, such as Smart TVs, conference room hardware, printers, and command-line tools that lack a keyboard or full web browser.</li>
+<li class="">To sign in on a Smart TV, the TV requests two codes from Entra ID (<code>/oauth2/v2.0/devicecode</code>): a secret <code>device_code</code> (kept by the TV) and a short <code>user_code</code> (displayed on the TV screen). The user opens <code>https://microsoft.com/devicelogin</code> on a phone or laptop, types the <code>user_code</code>, signs in, and finishes MFA. Meanwhile, the TV polls Entra ID's <code>/oauth2/v2.0/token</code> endpoint until login succeeds and tokens arrive.</li>
+</ul>
+</li>
+<li class=""><strong>Why attackers abuse it to defeat FIDO2:</strong>
+<ul>
+<li class="">The victim enters the code and signs in directly on Microsoft's real origin (<code>microsoft.com/devicelogin</code> and <code>login.microsoftonline.com</code>).</li>
+<li class="">Because there is no fake reverse-proxy domain, <strong>FIDO2 passkeys and hardware security keys pass cleanly</strong>. Once the victim enters the attacker's <code>user_code</code> and finishes MFA, Entra ID sends valid Access and Refresh Tokens directly to the attacker's polling script.</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-graphspy">2. GraphSpy<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#2-graphspy" class="hash-link" aria-label="Direct link to 2. GraphSpy" title="Direct link to 2. GraphSpy" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>What GraphSpy is:</strong> An open-source post-exploitation and token-operations tool (<code>RedByte1337/GraphSpy</code>) built for Microsoft Entra ID and Microsoft Graph assessments.</li>
+<li class=""><strong>What it automates:</strong>
+<ul>
+<li class="">Generates and polls Device Code requests for selected first-party Microsoft client IDs.</li>
+<li class="">Stores captured Access and Refresh Tokens and executes <strong>FOCI token refreshes</strong> to pivot across Microsoft services (Exchange, OneDrive/SharePoint, Teams, and Entra Directory).</li>
+<li class="">Provides a clean web dashboard to browse emails, files, and directory details using the captured tokens.</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-dynamic-device-code-phishing-solving-the-15-minute-clock-problem">3. Dynamic Device Code Phishing: Solving the 15-Minute Clock Problem<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#3-dynamic-device-code-phishing-solving-the-15-minute-clock-problem" class="hash-link" aria-label="Direct link to 3. Dynamic Device Code Phishing: Solving the 15-Minute Clock Problem" title="Direct link to 3. Dynamic Device Code Phishing: Solving the 15-Minute Clock Problem" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>The 15-minute clock problem:</strong>
+<ul>
+<li class="">When Entra ID issues a <code>user_code</code> through <code>/devicecode</code>, it expires after <strong>15 minutes</strong> (<code>expires_in: 900</code> seconds).</li>
+<li class="">In traditional static phishing campaigns where an attacker pre-generates codes and emails them to employees, any target who opens the email 20 minutes later gets an expired code.</li>
+</ul>
+</li>
+<li class=""><strong>How Dynamic Device Code Phishing solves it:</strong>
+<ul>
+<li class="">Instead of pre-generating the code when sending the email, the phishing message links to an attacker landing page.</li>
+<li class="">Only <strong>at the exact moment the victim clicks the link and opens the page</strong>, the backend calls <code>/oauth2/v2.0/devicecode</code> on demand, shows the brand-new <code>user_code</code> to the victim (often alongside a copy button and link to <code>https://microsoft.com/devicelogin</code>), and begins polling <code>/token</code> live.</li>
+<li class="">The 15-minute timer begins only while the target is actively looking at the prompt, removing the expiry bottleneck.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-6-consentfix-authcode-phishing-via-bitb-style-deception">Part 6: ConsentFix: AuthCode Phishing via BitB-Style Deception<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-6-consentfix-authcode-phishing-via-bitb-style-deception" class="hash-link" aria-label="Direct link to Part 6: ConsentFix: AuthCode Phishing via BitB-Style Deception" title="Direct link to Part 6: ConsentFix: AuthCode Phishing via BitB-Style Deception" translate="no">​</a></h3>
+<p>Even when an organization disables Device Code Flow, attackers target the standard <strong>OAuth 2.0 Authorization Code Flow</strong> (the normal browser login handshake where Entra ID sends back a short-lived <code>code</code> in the redirect URL) using <strong>ConsentFix</strong>, disclosed by Push Security in December 2025 and often paired with <strong>Browser-in-the-Browser (BitB)</strong> or ClickFix-style verification deception:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-core-mechanism-stealing-the-authorization-code">1. Core Mechanism (Stealing the Authorization Code)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#1-core-mechanism-stealing-the-authorization-code" class="hash-link" aria-label="Direct link to 1. Core Mechanism (Stealing the Authorization Code)" title="Direct link to 1. Core Mechanism (Stealing the Authorization Code)" translate="no">​</a></h4>
+<ul>
+<li class="">Traditional <strong>BitB</strong> draws a fake browser popup window inside a web page to trick users into typing passwords, which FIDO2 origin binding still blocks.</li>
+<li class=""><strong>ConsentFix</strong> avoids stealing passwords or cookies. Instead, it presents a deceptive verification modal (such as a fake security check or BitB-framed login prompt) that sends the victim into a <strong>100% genuine Entra ID OAuth Authorization Code request</strong> for a trusted first-party Microsoft client ID (commonly the <strong>Azure CLI</strong>) configured with a <strong><code>http://localhost</code></strong> redirect URI.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-step-by-step-execution-flow">2. Step-by-Step Execution Flow<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#2-step-by-step-execution-flow" class="hash-link" aria-label="Direct link to 2. Step-by-Step Execution Flow" title="Direct link to 2. Step-by-Step Execution Flow" translate="no">​</a></h4>
+<ol>
+<li class=""><strong>Deceptive verification lure:</strong> The user lands on a malicious or compromised site showing a fake verification prompt asking them to confirm their corporate identity.</li>
+<li class=""><strong>Real Microsoft login on real origin:</strong> Clicking the prompt opens <code>login.microsoftonline.com</code>. Because a trusted first-party Microsoft client ID is requested, no suspicious third-party app consent warning appears, and the victim completes MFA or passkey checks normally.</li>
+<li class=""><strong>Redirect to <code>localhost</code>:</strong> Once login succeeds, Entra ID redirects the browser to <code>http://localhost:&lt;port&gt;/?code=&lt;authorization_code&gt;&amp;session_state=...</code>.</li>
+<li class=""><strong>Local connection error exposes the code in the URL bar:</strong> Because no local web server is running on that port on the victim's machine, the browser displays a connection-refused page, while leaving the genuine <strong>OAuth authorization code (<code>code=</code>)</strong> sitting in the browser's address bar.</li>
+<li class=""><strong>Coerced copy and paste:</strong> The fake verification prompt instructs the user to copy the URL (or drag it) from their address bar and paste it into the verification box on the attacker's page.</li>
+<li class=""><strong>Code redemption:</strong> The attacker extracts the <code>code</code> value and exchanges it at Entra ID's <code>/token</code> endpoint for valid Access and Refresh Tokens, bypassing passwords, MFA, passkeys, and AiTM reverse-proxy checks at the same time.</li>
+</ol>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-7-session-takeover-using-a-prt-token-without-the-ests-cookie-ngcmfa-and-rogue-device-registration">Part 7: Session Takeover Using a PRT Token Without the ESTS Cookie (<code>ngcmfa</code> and Rogue Device Registration)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-7-session-takeover-using-a-prt-token-without-the-ests-cookie-ngcmfa-and-rogue-device-registration" class="hash-link" aria-label="Direct link to part-7-session-takeover-using-a-prt-token-without-the-ests-cookie-ngcmfa-and-rogue-device-registration" title="Direct link to part-7-session-takeover-using-a-prt-token-without-the-ests-cookie-ngcmfa-and-rogue-device-registration" translate="no">​</a></h3>
+<p>Once an attacker acquires initial OAuth tokens (for example, through Device Code phishing or ConsentFix), they still do not hold the victim's browser session cookie (<code>ESTSAUTH</code> or <code>ESTSAUTHPERSISTENT</code>), and they may face Conditional Access rules requiring a registered device or fresh strong MFA. To achieve full session takeover and persistent access <strong>without ever stealing an ESTS cookie</strong>, attackers abuse the <strong>Primary Refresh Token (PRT)</strong> path:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-what-a-primary-refresh-token-prt-is">1. What a Primary Refresh Token (PRT) Is<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#1-what-a-primary-refresh-token-prt-is" class="hash-link" aria-label="Direct link to 1. What a Primary Refresh Token (PRT) Is" title="Direct link to 1. What a Primary Refresh Token (PRT) Is" translate="no">​</a></h4>
+<ul>
+<li class="">A <strong>PRT</strong> is a long-lived, device-bound cryptographic token issued by Microsoft Entra ID when a Windows, macOS, iOS, or Android device joins or registers with the tenant.</li>
+<li class="">Unlike a plain browser cookie (<code>ESTSAUTH</code>), a PRT is paired with a cryptographic <strong>PRT session key</strong> tied to a registered device certificate inside Entra ID. Operating system account managers use the PRT and its session key to request new application tokens and browser SSO sessions silently.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-why-signing-with-the-prt-key-and-ngcmfa-matters-step-by-step">2. Why Signing With the PRT Key and <code>ngcmfa</code> Matters (Step by Step)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#2-why-signing-with-the-prt-key-and-ngcmfa-matters-step-by-step" class="hash-link" aria-label="Direct link to 2-why-signing-with-the-prt-key-and-ngcmfa-matters-step-by-step" title="Direct link to 2-why-signing-with-the-prt-key-and-ngcmfa-matters-step-by-step" translate="no">​</a></h4>
+<ol>
+<li class=""><strong>Acquire an initial token capable of device registration:</strong>
+<ul>
+<li class="">Using an initial phished token (or a FOCI-exchanged token targeting device registration), the attacker connects to Microsoft Entra ID's <span class="term-tip" tabindex="0" data-tip="Device Registration Service (DRS): the Entra ID service responsible for enrolling devices into an organization's directory and issuing device certificates."><strong>Device Registration Service (DRS)</strong></span>.</li>
+</ul>
+</li>
+<li class=""><strong>Register a rogue device on the tenant:</strong>
+<ul>
+<li class="">By default, many Entra ID tenants allow regular users to register personal devices.</li>
+<li class="">Using tools such as <strong><code>roadtx</code></strong> (ROADtools Token eXchange), the attacker generates a device key pair and certificate locally and registers a <strong>rogue device</strong> object inside the victim organization's Entra ID directory.</li>
+</ul>
+</li>
+<li class=""><strong>Obtain the PRT and decrypt its session key:</strong>
+<ul>
+<li class="">Authenticating with the registered rogue device identity and the user's refresh token causes Entra ID to issue a <strong>PRT</strong> encrypted to the rogue device's key, allowing the attacker to recover the <strong>PRT session key</strong>.</li>
+</ul>
+</li>
+<li class=""><strong>Sign assertions with the PRT key and <code>ngcmfa</code>:</strong>
+<ul>
+<li class="">The attacker uses the <strong>PRT session key</strong> to cryptographically sign JWT assertions (sent via the <code>x-ms-RefreshTokenCredential</code> request flow) to obtain fresh API tokens and interactive browser SSO sessions directly from <code>login.microsoftonline.com</code>, <strong>achieving full web and API session takeover without possessing the victim's original <code>ESTSAUTH</code> cookie</strong>.</li>
+<li class="">Obtaining or enriching the PRT with the <span class="term-tip" tabindex="0" data-tip="Next Generation Credentials MFA: an Authentication Methods Reference (amr) token claim proving strong hardware-backed or Windows Hello for Business MFA was satisfied."><strong><code>ngcmfa</code></strong></span> (<em>Next Generation Credentials MFA</em>) claim is critical because it signals strong, modern MFA satisfaction (equivalent to <strong>Windows Hello for Business</strong>, Microsoft's hardware-backed key/biometric login system).</li>
+<li class="">With an <code>ngcmfa</code>-backed PRT, an attacker can satisfy strict MFA Conditional Access policies and even enroll persistent passwordless credentials (such as a new <strong>Windows Hello for Business</strong> key or <strong>FIDO2</strong> security key) on the compromised account.</li>
+</ul>
+</li>
+<li class=""><strong>Why password resets fail to stop it:</strong>
+<ul>
+<li class="">Resetting the user's password does <strong>not</strong> remove the registered rogue device object or immediately break PRT-backed persistence. Responders must explicitly <strong>disable or delete the rogue device in Entra ID</strong>, remove unauthorized MFA or FIDO2 methods, and <strong>revoke all active refresh tokens</strong>.</li>
+</ul>
+</li>
+</ol>
+<div class="diagram-container">
+<figure>
+<svg class="diagram-svg" viewBox="0 0 780 185" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="prtArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2b6cb0"></path>
+    </marker>
+  </defs>
+  <rect x="15" y="20" width="165" height="140" rx="8" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.6"></rect>
+  <text x="97" y="47" text-anchor="middle" class="diagram-title">1. Phished Token</text>
+  <text x="97" y="72" text-anchor="middle" class="diagram-text-muted">Device Code or</text>
+  <text x="97" y="88" text-anchor="middle" class="diagram-text-muted">ConsentFix token</text>
+  <text x="97" y="114" text-anchor="middle" class="diagram-text-muted">(No ESTS cookie</text>
+  <text x="97" y="130" text-anchor="middle" class="diagram-text-muted">required)</text>
+  <line x1="180" y1="90" x2="205" y2="90" stroke="#2b6cb0" stroke-width="1.6" marker-end="url(#prtArrow)"></line>
+  <rect x="210" y="20" width="165" height="140" rx="8" fill="#feebc8" stroke="#dd6b20" stroke-width="1.6"></rect>
+  <text x="292" y="47" text-anchor="middle" class="diagram-title">2. Rogue Device</text>
+  <text x="292" y="72" text-anchor="middle" class="diagram-text-muted">Register new device</text>
+  <text x="292" y="88" text-anchor="middle" class="diagram-text-muted">via DRS (roadtx)</text>
+  <text x="292" y="114" text-anchor="middle" class="diagram-text-muted">Generates device key</text>
+  <text x="292" y="130" text-anchor="middle" class="diagram-text-muted">&amp; tenant device ID</text>
+  <line x1="375" y1="90" x2="400" y2="90" stroke="#2b6cb0" stroke-width="1.6" marker-end="url(#prtArrow)"></line>
+  <rect x="405" y="20" width="165" height="140" rx="8" fill="#feebc8" stroke="#dd6b20" stroke-width="1.6"></rect>
+  <text x="487" y="47" text-anchor="middle" class="diagram-title">3. PRT + ngcmfa</text>
+  <text x="487" y="72" text-anchor="middle" class="diagram-text-muted">Acquire PRT &amp;</text>
+  <text x="487" y="88" text-anchor="middle" class="diagram-text-muted">session key</text>
+  <text x="487" y="114" text-anchor="middle" class="diagram-text-muted">Sign assertions with</text>
+  <text x="487" y="130" text-anchor="middle" class="diagram-text-muted">ngcmfa AMR claim</text>
+  <line x1="570" y1="90" x2="595" y2="90" stroke="#2b6cb0" stroke-width="1.6" marker-end="url(#prtArrow)"></line>
+  <rect x="600" y="20" width="165" height="140" rx="8" fill="#fff5f5" stroke="#e53e3e" stroke-width="1.6"></rect>
+  <text x="682" y="47" text-anchor="middle" class="diagram-title" fill="#c53030">4. Takeover</text>
+  <text x="682" y="72" text-anchor="middle" class="diagram-text-muted">Mint browser SSO</text>
+  <text x="682" y="88" text-anchor="middle" class="diagram-text-muted">&amp; app tokens</text>
+  <text x="682" y="114" text-anchor="middle" class="diagram-text-muted">Enroll WHfB / FIDO2</text>
+  <text x="682" y="130" text-anchor="middle" class="diagram-text-muted">for persistence</text>
+</svg>
+<figcaption class="diagram-caption"><strong>Fig 2.2:</strong> Achieving full Microsoft Entra ID session takeover and persistence via rogue device registration, signed PRT session keys, and the <code>ngcmfa</code> claim without stealing an ESTS cookie.</figcaption>
+</figure>
+</div>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="part-8-defense-side-cap-cae-and-sif">Part 8: Defense Side: CAP, CAE, and SIF<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#part-8-defense-side-cap-cae-and-sif" class="hash-link" aria-label="Direct link to Part 8: Defense Side: CAP, CAE, and SIF" title="Direct link to Part 8: Defense Side: CAP, CAE, and SIF" translate="no">​</a></h3>
+<p>Defending Microsoft Entra ID against AiTM proxies, OAuth token phishing, FOCI abuse, and rogue-device PRT persistence requires layering three core controls: <strong>CAP</strong>, <strong>CAE</strong>, and <strong>SIF</strong>.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-cap-conditional-access-policies-admission-control">1. CAP: Conditional Access Policies (Admission Control)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#1-cap-conditional-access-policies-admission-control" class="hash-link" aria-label="Direct link to 1. CAP: Conditional Access Policies (Admission Control)" title="Direct link to 1. CAP: Conditional Access Policies (Admission Control)" translate="no">​</a></h4>
+<p><strong>Conditional Access Policies (CAP)</strong> evaluate identity, device, authentication flow, and risk signals <em>before</em> Entra ID issues any token:</p>
+<ul>
+<li class=""><strong>Block Device Code Flow:</strong> Configure the <code>Authentication Flows</code> condition to block <strong>Device code flow</strong> tenant-wide, allowing narrow exceptions only for documented hardware or conference-room devices.</li>
+<li class=""><strong>Enforce Phishing-Resistant MFA:</strong> Require <code>Phishing-resistant MFA</code> authentication strength (FIDO2 keys, Windows Hello for Business, or Certificate-Based Authentication) to stop AiTM reverse proxies.</li>
+<li class=""><strong>Require Compliant or Hybrid-Joined Devices:</strong> Require managed device compliance for sensitive apps and restrict Entra ID <strong>Device Registration</strong> permissions so regular users cannot register rogue devices from unmanaged machines.</li>
+<li class=""><strong>Restrict First-Party CLI and Admin Clients:</strong> Limit access for high-risk native clients (such as Azure CLI and PowerShell) by user group, trusted network location, or compliant device state to contain ConsentFix and FOCI pivoting.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-cae-continuous-access-evaluation-event-driven-revocation">2. CAE: Continuous Access Evaluation (Event-Driven Revocation)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#2-cae-continuous-access-evaluation-event-driven-revocation" class="hash-link" aria-label="Direct link to 2. CAE: Continuous Access Evaluation (Event-Driven Revocation)" title="Direct link to 2. CAE: Continuous Access Evaluation (Event-Driven Revocation)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>What problem CAE solves:</strong> Without CAE, a stolen Access Token remains valid until it naturally expires (typically 60 to 90 minutes) even after an administrator disables the account.</li>
+<li class=""><strong>How CAE works:</strong> <mark>CAE creates a near real-time revocation channel between Entra ID and supported resource providers (Exchange Online, SharePoint Online, Teams, and Microsoft Graph).</mark></li>
+<li class=""><strong>Events that trigger instant token rejection:</strong>
+<ul>
+<li class="">User account disabled or deleted.</li>
+<li class="">Password changed or reset.</li>
+<li class="">Refresh tokens explicitly revoked by an administrator.</li>
+<li class="">High user risk flagged by Entra ID Protection.</li>
+<li class=""><strong>Strict Location Enforcement:</strong> Token usage originating outside approved corporate IP ranges is rejected immediately rather than waiting for token expiry.</li>
+</ul>
+</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-sif-sign-in-frequency-time-driven-session-boundary">3. SIF: Sign-In Frequency (Time-Driven Session Boundary)<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#3-sif-sign-in-frequency-time-driven-session-boundary" class="hash-link" aria-label="Direct link to 3. SIF: Sign-In Frequency (Time-Driven Session Boundary)" title="Direct link to 3. SIF: Sign-In Frequency (Time-Driven Session Boundary)" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>What SIF does:</strong> <strong>Sign-In Frequency (SIF)</strong> is a Conditional Access session control setting the maximum duration a session or Refresh Token stays valid before forcing fresh interactive re-authentication (for example, every few hours or per session for sensitive apps).</li>
+<li class=""><strong>Why SIF limits silent FOCI and refresh-token longevity:</strong>
+<ul>
+<li class="">Once the SIF timer expires, Entra ID rejects background non-interactive refresh requests across shared <strong>FOCI</strong> refresh tokens (logging error <code>70043</code>), forcing a fresh interactive authentication check against active Conditional Access rules.</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Control</th><th>Full Name</th><th>Enforcement Timing</th><th>Primary Threats Mitigated</th></tr></thead><tbody><tr><td><strong>CAP</strong></td><td>Conditional Access Policy</td><td><strong>At token issuance</strong> (Sign-in evaluation)</td><td>AiTM cookie phishing (via FIDO2), Device Code phishing (block flow), Rogue device bypass (require compliant device)</td></tr><tr><td><strong>CAE</strong></td><td>Continuous Access Evaluation</td><td><strong>During active token lifetime</strong> (Event-driven)</td><td>Replay of stolen Access Tokens after account disable, password reset, risk spike, or off-network IP movement</td></tr><tr><td><strong>SIF</strong></td><td>Sign-In Frequency</td><td><strong>At fixed time intervals</strong> (Time-driven)</td><td>Long-lived Refresh Token persistence, silent FOCI token chaining, and indefinite session reuse</td></tr></tbody></table>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>tip</div><div class="admonitionContent_BuS1"><p><strong>Operational Incident Response Rule:</strong> When responding to a token-based or Device Code compromise in Entra ID, always execute three steps together: <strong>(1)</strong> revoke all user refresh tokens, <strong>(2)</strong> audit and delete any newly registered <strong>rogue devices</strong>, and <strong>(3)</strong> remove unauthorized MFA, Windows Hello, or FIDO2 methods before re-enabling access.</p></div></div>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="references-and-further-reading">References and Further Reading<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#references-and-further-reading" class="hash-link" aria-label="Direct link to References and Further Reading" title="Direct link to References and Further Reading" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="session-1-zombie-apis">Session 1: Zombie APIs<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#session-1-zombie-apis" class="hash-link" aria-label="Direct link to Session 1: Zombie APIs" title="Direct link to Session 1: Zombie APIs" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="zombie-api-incidents">Zombie API Incidents<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#zombie-api-incidents" class="hash-link" aria-label="Direct link to Zombie API Incidents" title="Direct link to Zombie API Incidents" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Optus (Australia, 2022):</strong> <a href="https://ismg-cdn.nyc3.cdn.digitaloceanspaces.com/asset_files/external/pvid42920242300547.pdf" target="_blank" rel="noopener noreferrer" class="">Federal Court and ACMA Proceeding Document (VID429/2024)</a></li>
+<li class=""><strong>Angel One (India, 2023):</strong> <a href="https://enit.nseindia.com/MemDirWeb/viewPdf?fileName=McOrder_12798_29052026.pdf&amp;financialYear=2026-2027" target="_blank" rel="noopener noreferrer" class="">NSE Member Committee Order Reference</a></li>
+<li class=""><strong>JustDial (India, 2019 and 2021):</strong> <a href="https://apisecurity.io/issue-144-justdial-api-vulnerability-re-emerges-api-key-checker-stateoauth/" target="_blank" rel="noopener noreferrer" class="">APISecurity.io Issue 144: JustDial API Vulnerability Re-emerges</a></li>
+<li class=""><strong>Tech in Asia (Singapore, 2024):</strong>
+<ul>
+<li class=""><a href="https://isomer-user-content.by.gov.sg/36/aca65678-035a-4fdc-bab2-384aaa589e2a/Joint%20Advisory%20on%20Data%20Protection%20Risks%20Arising%20from%20Insecure%20APIs%20by%20PDPC%20and%20CSA.pdf" target="_blank" rel="noopener noreferrer" class="">Joint Advisory on Data Protection Risks Arising from Insecure APIs (PDPC and CSA)</a></li>
+<li class=""><a href="https://www.kennedyslaw.com/en/thought-leadership/article/2025/api-related-data-breaches-inthe-singapore-data-protection-landscape-apac/" target="_blank" rel="noopener noreferrer" class="">Kennedys Law: API-Related Data Breaches in the Singapore Data Protection Landscape</a></li>
+</ul>
+</li>
+<li class=""><strong>Starbucks (2019):</strong> <a href="https://academy.cyart.io/intel/reports/592400-starbucks-test-soap-service-blind-sql-injection-rce" target="_blank" rel="noopener noreferrer" class="">Test SOAP Service Blind SQL Injection to RCE (Report #592400)</a></li>
+<li class=""><strong>PINC Interactive (Singapore, 2019-2020):</strong> <a href="https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/commissions-decisions/decision---pincinteractive-pte-ltd---04022022.pdf" target="_blank" rel="noopener noreferrer" class="">PDPC Commission Decision: PINC Interactive Pte. Ltd.</a></li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="disclosed-hackerone-reports">Disclosed HackerOne Reports<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#disclosed-hackerone-reports" class="hash-link" aria-label="Direct link to Disclosed HackerOne Reports" title="Direct link to Disclosed HackerOne Reports" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Bykea (2025):</strong> <a href="https://hackerone.com/reports/3085742" target="_blank" rel="noopener noreferrer" class="">IDOR on in-app hardcoded zombie endpoint (#3085742)</a></li>
+<li class=""><strong>Vimeo (2016):</strong> <a href="https://hackerone.com/reports/111386" target="_blank" rel="noopener noreferrer" class="">Legacy API exposes private video titles (#111386)</a></li>
+<li class=""><strong>Khan Academy (2024-2025):</strong> <a href="https://hackerone.com/reports/2846011" target="_blank" rel="noopener noreferrer" class="">XSS using the legacy Graphie-to-PNG API (#2846011)</a></li>
+<li class=""><strong>Shopify (2015):</strong> <a href="https://hackerone.com/reports/98499" target="_blank" rel="noopener noreferrer" class="">Apps can access the 'channels' beta API (#98499)</a></li>
+<li class=""><strong>HackerOne:</strong> <a href="https://hackerone.com/reports/1577940" target="_blank" rel="noopener noreferrer" class="">Banned user still has access to their deleted account via HackerOne's API using their API key (#1577940)</a></li>
+<li class=""><strong>HackerOne:</strong> <a href="https://hackerone.com/reports/3000510" target="_blank" rel="noopener noreferrer" class="">The /reports/:id.json endpoint discloses potentially sensitive user attributes when reporter summary is present (#3000510)</a></li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-security-study-material">API Security Study Material<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#api-security-study-material" class="hash-link" aria-label="Direct link to API Security Study Material" title="Direct link to API Security Study Material" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>OWASP API Security Top 10:</strong> <a href="https://api-security.owasp.org/editions/2023/en/0xa9-improper-inventory-management/" target="_blank" rel="noopener noreferrer" class="">API9:2023 Improper Inventory Management</a></li>
+<li class=""><strong>OWASP Web Security Testing Guide:</strong> <a href="https://wstg.owasp.org/wstg/latest/4-Web_Application_Security_Testing/16-API_Testing/16.1-API_Reconnaissance.html" target="_blank" rel="noopener noreferrer" class="">WSTG-APIT-01 Testing API Reconnaissance</a></li>
+<li class=""><strong>Indusface Learning Guide:</strong> <a href="https://www.indusface.com/learning/zombie-apis-risks-detection-prevention/" target="_blank" rel="noopener noreferrer" class="">Zombie APIs: Risks, Detection, and Prevention</a></li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="session-2-microsoft-entra-id-authentication-abuse">Session 2: Microsoft Entra ID Authentication Abuse<a href="https://haxnation.github.io/blog/htb-mumbai-meetup-21-summary#session-2-microsoft-entra-id-authentication-abuse" class="hash-link" aria-label="Direct link to Session 2: Microsoft Entra ID Authentication Abuse" title="Direct link to Session 2: Microsoft Entra ID Authentication Abuse" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Push Security (ConsentFix):</strong> <a href="https://pushsecurity.com/blog/consentfix-browser-native-clickfix-hijacks-oauth-grants" target="_blank" rel="noopener noreferrer" class="">ConsentFix: Browser-native ClickFix hijacks OAuth grants</a></li>
+<li class=""><strong>GraphSpy (GitHub):</strong> <a href="https://github.com/RedByte1337/GraphSpy" target="_blank" rel="noopener noreferrer" class="">RedByte1337/GraphSpy: OAuth Token and Microsoft Graph Post-Exploitation Tool</a></li>
+<li class=""><strong>Dirk-jan Mollema (PRT and ngcmfa Research):</strong>
+<ul>
+<li class=""><a href="https://dirkjanm.io/phishing-for-primary-refresh-tokens-and-windows-hello-keys/" target="_blank" rel="noopener noreferrer" class="">Phishing for Primary Refresh Tokens and Windows Hello keys</a></li>
+<li class=""><a href="https://github.com/dirkjanm/ROADtools/wiki/ROADtools-Token-eXchange-%28roadtx%29" target="_blank" rel="noopener noreferrer" class="">ROADtools Token eXchange (roadtx) Wiki</a></li>
+</ul>
+</li>
+<li class=""><strong>Microsoft Learn (Defense Controls):</strong>
+<ul>
+<li class=""><a href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-authentication-flows" target="_blank" rel="noopener noreferrer" class="">Authentication flows as a condition in Conditional Access policy</a></li>
+<li class=""><a href="https://learn.microsoft.com/entra/identity/conditional-access/concept-continuous-access-evaluation" target="_blank" rel="noopener noreferrer" class="">Continuous access evaluation in Microsoft Entra</a></li>
+<li class=""><a href="https://learn.microsoft.com/entra/identity/conditional-access/plan-conditional-access" target="_blank" rel="noopener noreferrer" class="">Plan your Microsoft Entra Conditional Access deployment</a></li>
+</ul>
+</li>
+</ul>]]></content>
+        <author>
+            <name>Param Jasani</name>
+            <uri>https://github.com/param-jasani</uri>
+        </author>
+        <category label="API-Security" term="API-Security"/>
+        <category label="Zombie-APIs" term="Zombie-APIs"/>
+        <category label="Shadow-APIs" term="Shadow-APIs"/>
+        <category label="OWASP-API9" term="OWASP-API9"/>
+        <category label="OWASP-API-Top-10" term="OWASP-API-Top-10"/>
+        <category label="AppSec" term="AppSec"/>
+        <category label="Bug-Bounty" term="Bug-Bounty"/>
+        <category label="Reconnaissance" term="Reconnaissance"/>
+        <category label="Microsoft-Entra-ID" term="Microsoft-Entra-ID"/>
+        <category label="SSO" term="SSO"/>
+        <category label="OAuth" term="OAuth"/>
+        <category label="AiTM" term="AiTM"/>
+        <category label="FOCI" term="FOCI"/>
+        <category label="Device-Code-Phishing" term="Device-Code-Phishing"/>
+        <category label="ConsentFix" term="ConsentFix"/>
+        <category label="PRT" term="PRT"/>
+        <category label="Conditional-Access" term="Conditional-Access"/>
+        <category label="CAE" term="CAE"/>
+        <category label="Identity-Security" term="Identity-Security"/>
+        <category label="HTB-Mumbai-Meetup-Summary" term="HTB-Mumbai-Meetup-Summary"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Security in the Era of Vibe Coding: Ship It, But Check It First]]></title>
         <id>https://haxnation.github.io/blog/24rishishukla-dev/vibe-coding-security</id>
@@ -5256,230 +6212,5 @@ He also shared a quick reference table of control plane ports. A good quick-chec
         <category label="Containers" term="Containers"/>
         <category label="Pods" term="Pods"/>
         <category label="Breachforce-Meetup-Mumbai-Summary" term="Breachforce-Meetup-Mumbai-Summary"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[How We Cleared VirusTotal False Positives for Our Domain]]></title>
-        <id>https://haxnation.github.io/blog/vt-fp</id>
-        <link href="https://haxnation.github.io/blog/vt-fp"/>
-        <updated>2026-06-06T08:00:00.000Z</updated>
-        <summary type="html"><![CDATA[One morning, our domain appeared on VirusTotal with detections from more than nine security vendors. This is the story of how we investigated the issue, reached out to the vendors, and ultimately got the false positives cleared.
-]]></summary>
-        <content type="html"><![CDATA[<p>One morning, our domain appeared on VirusTotal with detections from nine security vendors. This is the story of how we investigated the issue, reached out to the vendors, and ultimately got the false positives cleared.</p>
-<style>
-.diagram-container {
-  display: flex;
-  justify-content: center;
-  margin: 2rem 0;
-}
-
-.diagram-container figure {
-  text-align: center;
-}
-
-.diagram-img {
-  max-width: 100%;
-  height: auto;
-}
-</style>
-<p><em>A story of the day our domain was flagged by over 9 security vendors on VirusTotal and how we contacted the vendors to get the false positives removed.</em></p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-it-started">How It Started<a href="https://haxnation.github.io/blog/vt-fp#how-it-started" class="hash-link" aria-label="Direct link to How It Started" title="Direct link to How It Started" translate="no">​</a></h2>
-<p>On <strong>31st May 2026</strong>, we shared one of our blog posts in our community group. Shortly after, one of our community members reached out and mentioned that they were unable to open our website because <strong>Bitdefender</strong> was flagging the domain as malicious.</p>
-<p>Our founder immediately looked into the issue and scanned the domain on VirusTotal. To our surprise, the domain had been flagged by <strong>more than 9 security vendors</strong>.</p>
-<div class="diagram-container">
-  <figure>
-    <img decoding="async" loading="lazy" class="diagram-img img_ev3q" src="https://raw.githubusercontent.com/haxnation/blog/main/blog/param-jasani/misc/imgs/vt-fp-flag.png" alt="VirusTotal False Positives on our domain.">
-    <figcaption class="diagram-caption">
-      <strong>Fig 1.1:</strong> haxnation.org domain was flagged by over 9 security vendors on VirusTotal.
-    </figcaption>
-  </figure>
-</div>
-<p>And that's when his hunt began.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="finding-a-way-to-clear-the-detections">Finding a Way to Clear the Detections<a href="https://haxnation.github.io/blog/vt-fp#finding-a-way-to-clear-the-detections" class="hash-link" aria-label="Direct link to Finding a Way to Clear the Detections" title="Direct link to Finding a Way to Clear the Detections" translate="no">​</a></h2>
-<p>After some digging, Our founder discovered that there isn't a central "remove false positive" button on VirusTotal.</p>
-<p>Instead, you need to <strong>contact each security vendor individually and submit a false positive report</strong> for review.</p>
-<p>He then pinged me and asked me to continue from there and resolve the issue.</p>
-<p>So I started searching for every vendor's submission portal, support page, email address, and any available process for reporting false positives.</p>
-<p>To save others from going through the same research, I've listed all the resources we used below.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="security-vendors-and-false-positive-submission-resources">Security Vendors and False Positive Submission Resources<a href="https://haxnation.github.io/blog/vt-fp#security-vendors-and-false-positive-submission-resources" class="hash-link" aria-label="Direct link to Security Vendors and False Positive Submission Resources" title="Direct link to Security Vendors and False Positive Submission Resources" translate="no">​</a></h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Vendor</th><th>False Positive Submission Method</th></tr></thead><tbody><tr><td>Kaspersky</td><td><a href="https://opentip.kaspersky.com/" target="_blank" rel="noopener noreferrer" class="">https://opentip.kaspersky.com/</a></td></tr><tr><td>Fortinet</td><td><a href="https://www.fortiguard.com/webfilter" target="_blank" rel="noopener noreferrer" class="">https://www.fortiguard.com/webfilter</a></td></tr><tr><td>Bitdefender</td><td><a href="https://www.bitdefender.com/consumer/support/answer/29358/" target="_blank" rel="noopener noreferrer" class="">https://www.bitdefender.com/consumer/support/answer/29358/</a></td></tr><tr><td>CRDF Labs</td><td><a href="https://threatcenter.crdf.fr/false_positive.html#false-positive-form" target="_blank" rel="noopener noreferrer" class="">https://threatcenter.crdf.fr/false_positive.html#false-positive-form</a></td></tr><tr><td>G DATA</td><td><a href="https://www.gdata.de/help-en/general/GeneralInformation/submitFileAppURL/" target="_blank" rel="noopener noreferrer" class="">https://www.gdata.de/help-en/general/GeneralInformation/submitFileAppURL/</a></td></tr><tr><td>Lionic</td><td><a href="https://www.lionic.com/supports/report-false-positive/" target="_blank" rel="noopener noreferrer" class="">https://www.lionic.com/supports/report-false-positive/</a></td></tr><tr><td>Sophos</td><td><a href="https://support.sophos.com/support/s/filesubmission?language=en_US" target="_blank" rel="noopener noreferrer" class="">https://support.sophos.com/support/s/filesubmission?language=en_US</a></td></tr><tr><td>Adminus</td><td>Email: <a href="mailto:samples@adminus.net" target="_blank" rel="noopener noreferrer" class="">samples@adminus.net</a></td></tr><tr><td>CyRadar</td><td><a href="https://cyradar.com/reportfp/" target="_blank" rel="noopener noreferrer" class="">https://cyradar.com/reportfp/</a></td></tr></tbody></table>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="notes-for-specific-vendors">Notes for Specific Vendors<a href="https://haxnation.github.io/blog/vt-fp#notes-for-specific-vendors" class="hash-link" aria-label="Direct link to Notes for Specific Vendors" title="Direct link to Notes for Specific Vendors" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="kaspersky">Kaspersky<a href="https://haxnation.github.io/blog/vt-fp#kaspersky" class="hash-link" aria-label="Direct link to Kaspersky" title="Direct link to Kaspersky" translate="no">​</a></h3>
-<p>For Kaspersky, we used their Threat Intelligence portal:</p>
-<p><a href="https://opentip.kaspersky.com/" target="_blank" rel="noopener noreferrer" class="">https://opentip.kaspersky.com/</a></p>
-<p>You need to enter your domain, fetch the results, and then submit a request for reanalysis. The process is explained in detail here:</p>
-<p><a href="https://support.kaspersky.com/kaspersky-for-windows/21.25/troubleshooting/other/1870" target="_blank" rel="noopener noreferrer" class="">https://support.kaspersky.com/kaspersky-for-windows/21.25/troubleshooting/other/1870</a></p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="adminus">Adminus<a href="https://haxnation.github.io/blog/vt-fp#adminus" class="hash-link" aria-label="Direct link to Adminus" title="Direct link to Adminus" translate="no">​</a></h3>
-<p>For Adminus, there isn't a dedicated false positive submission portal.</p>
-<p>Instead, send an email to:</p>
-<p><strong><a href="mailto:samples@adminus.net" target="_blank" rel="noopener noreferrer" class="">samples@adminus.net</a></strong></p>
-<p>Use the subject line:</p>
-<p><strong>False Positive Request for [domain-name]</strong></p>
-<p>and include details about the detection along with the domain you want reviewed.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="additional-resources-aggregated-from-public-sources--not-personally-tested">Additional Resources (Aggregated from Public Sources – Not Personally Tested)<a href="https://haxnation.github.io/blog/vt-fp#additional-resources-aggregated-from-public-sources--not-personally-tested" class="hash-link" aria-label="Direct link to Additional Resources (Aggregated from Public Sources – Not Personally Tested)" title="Direct link to Additional Resources (Aggregated from Public Sources – Not Personally Tested)" translate="no">​</a></h2>
-<p><strong>Note:</strong> The vendors and links below were aggregated from community resources (such as the <a href="https://github.com/yaronelh/False-Positive-Center" target="_blank" rel="noopener noreferrer" class="">False-Positive-Center GitHub repo</a>, <a href="https://tickets.onehoursitefix.com/kb/faq.php?id=163" target="_blank" rel="noopener noreferrer" class="">OneHourSiteFix</a> guides, and other public references). These are <strong>not</strong> part of our personal experience and have <strong>not been tested</strong> by us. Links and processes can change over time, so always verify on the vendor's site and use a professional email. Include your VirusTotal link, exact detection name, and a clear explanation that it's a legitimate site.</p>
-<p>Official contact list from VT if you can't find anything on vendors - <a href="https://docs.virustotal.com/docs/false-positive-contacts" target="_blank" rel="noopener noreferrer" class="">https://docs.virustotal.com/docs/false-positive-contacts</a></p>
-<blockquote>
-<p>Note that these lists from GitHub, VT and OneHourSiteFix are not updated, they can be used as a fallback if you can't find anything on the vendor.</p>
-</blockquote>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Vendor</th><th>False Positive Submission Method</th></tr></thead><tbody><tr><td>Avast</td><td><a href="https://www.avast.com/report-false-positive" target="_blank" rel="noopener noreferrer" class="">https://www.avast.com/report-false-positive</a></td></tr><tr><td>AVG</td><td><a href="https://www.avg.com/false-positive-file-form" target="_blank" rel="noopener noreferrer" class="">https://www.avg.com/false-positive-file-form</a> or <a href="https://www.avg.com/us-en/whitelist" target="_blank" rel="noopener noreferrer" class="">https://www.avg.com/us-en/whitelist</a></td></tr><tr><td>Avira</td><td><a href="https://www.avira.com/en/analysis/submit" target="_blank" rel="noopener noreferrer" class="">https://www.avira.com/en/analysis/submit</a> (or URL-specific: <a href="https://www.avira.com/en/analysis/submit-url" target="_blank" rel="noopener noreferrer" class="">https://www.avira.com/en/analysis/submit-url</a>)</td></tr><tr><td>Acronis</td><td>Email: <a href="mailto:virustotal-falsepositive@acronis.com" target="_blank" rel="noopener noreferrer" class="">virustotal-falsepositive@acronis.com</a></td></tr><tr><td>AhnLab</td><td>Email: <a href="mailto:v3sos@ahnlab.com" target="_blank" rel="noopener noreferrer" class="">v3sos@ahnlab.com</a> (recommended) or Email: <a href="mailto:samples@ahnlab.com" target="_blank" rel="noopener noreferrer" class="">samples@ahnlab.com</a></td></tr><tr><td>AlphaMountain.ai</td><td><a href="https://www.alphamountain.ai/false-positive/" target="_blank" rel="noopener noreferrer" class="">https://www.alphamountain.ai/false-positive/</a></td></tr><tr><td>Arcabit</td><td>Email: <a href="mailto:vt.fp@arcabit.pl" target="_blank" rel="noopener noreferrer" class="">vt.fp@arcabit.pl</a></td></tr><tr><td>ClamAV</td><td><a href="https://www.clamav.net/reports/fp" target="_blank" rel="noopener noreferrer" class="">https://www.clamav.net/reports/fp</a></td></tr><tr><td>Dr.Web</td><td><a href="https://vms.drweb.com/sendvirus/" target="_blank" rel="noopener noreferrer" class="">https://vms.drweb.com/sendvirus/</a> or <a href="https://support.drweb.com/new/urlfilter/?lng=en" target="_blank" rel="noopener noreferrer" class="">https://support.drweb.com/new/urlfilter/?lng=en</a></td></tr><tr><td>Emsisoft</td><td><a href="https://www.emsisoft.com/en/support/submit/" target="_blank" rel="noopener noreferrer" class="">https://www.emsisoft.com/en/support/submit/</a> or Email: <a href="mailto:fp@emsisoft.com" target="_blank" rel="noopener noreferrer" class="">fp@emsisoft.com</a></td></tr><tr><td>ESET</td><td>Email: <a href="mailto:samples@eset.com" target="_blank" rel="noopener noreferrer" class="">samples@eset.com</a></td></tr><tr><td>F-Secure / WithSecure</td><td><a href="https://www.f-secure.com/en/business/support-and-downloads/submit-a-sample" target="_blank" rel="noopener noreferrer" class="">https://www.f-secure.com/en/business/support-and-downloads/submit-a-sample</a></td></tr><tr><td>Forcepoint</td><td>Email: <a href="mailto:suggest@forcepoint.com" target="_blank" rel="noopener noreferrer" class="">suggest@forcepoint.com</a></td></tr><tr><td>Google Safe Browsing</td><td><a href="https://safebrowsing.google.com/safebrowsing/report_error/?hl=en" target="_blank" rel="noopener noreferrer" class="">https://safebrowsing.google.com/safebrowsing/report_error/?hl=en</a></td></tr><tr><td>Gridinsoft</td><td><a href="https://gridinsoft.com/incorrect-detection" target="_blank" rel="noopener noreferrer" class="">https://gridinsoft.com/incorrect-detection</a> or Email: <a href="mailto:virus@gridinsoft.com" target="_blank" rel="noopener noreferrer" class="">virus@gridinsoft.com</a></td></tr><tr><td>Ikarus</td><td>Email: <a href="mailto:fp@ikarus.at" target="_blank" rel="noopener noreferrer" class="">fp@ikarus.at</a></td></tr><tr><td>Malwarebytes</td><td><a href="https://support.malwarebytes.com/hc/en-us/articles/360038524154-Report-a-false-positive-to-Malwarebytes-Support" target="_blank" rel="noopener noreferrer" class="">https://support.malwarebytes.com/hc/en-us/articles/360038524154-Report-a-false-positive-to-Malwarebytes-Support</a></td></tr><tr><td>Palo Alto Networks</td><td><a href="https://live.paloaltonetworks.com/t5/virustotal/bd-p/VirusTotal_Discussions" target="_blank" rel="noopener noreferrer" class="">https://live.paloaltonetworks.com/t5/virustotal/bd-p/VirusTotal_Discussions</a></td></tr></tbody></table>
-<p><strong>Additional Tips (from aggregated sources):</strong></p>
-<ul>
-<li class="">Use <strong>domain[.]com</strong> format in emails to avoid spam filters.</li>
-<li class="">For vendors that share engines/signatures (e.g., some smaller ones use Bitdefender, Avira, or ClamAV), submitting to the main engine may help multiple detections.</li>
-<li class="">Always start with a fresh <strong>VirusTotal URL scan</strong> to see the current list of flagging vendors.</li>
-<li class="">Be patient as some vendors respond in hours, others take days or weeks.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-result">The Result<a href="https://haxnation.github.io/blog/vt-fp#the-result" class="hash-link" aria-label="Direct link to The Result" title="Direct link to The Result" translate="no">​</a></h2>
-<p>After submitting false positive reports to all the vendors that had flagged our domain, we waited for their review.
-Within few hours, the detections started disappearing one by one.</p>
-<p>And within <strong>48 hours</strong>, all our queries were solved.</p>
-<p>By the end of the process, our domain had been cleaned and was no longer being flagged by the vendors that had initially marked it as malicious.</p>
-<div class="diagram-container">
-  <figure>
-    <img decoding="async" loading="lazy" class="diagram-img img_ev3q" src="https://raw.githubusercontent.com/haxnation/blog/main/blog/param-jasani/misc/imgs/vt-domain-clean.png" alt="VirusTotal results after our queries were resolved showing our domain was clean.">
-    <figcaption class="diagram-caption">
-      <strong>Fig 1.2:</strong> VirusTotal results after our queries were resolved showing our domain was clean.
-    </figcaption>
-  </figure>
-</div>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="final-thoughts">Final Thoughts<a href="https://haxnation.github.io/blog/vt-fp#final-thoughts" class="hash-link" aria-label="Direct link to Final Thoughts" title="Direct link to Final Thoughts" translate="no">​</a></h2>
-<p>If your domain is being flagged on VirusTotal, don't panic.</p>
-<p>In many cases, the detections may simply be false positives. The key is to identify which vendors are flagging your domain and then submit review requests directly to those vendors.</p>
-<p>Hopefully, this expanded list of resources saves you even more time. And also thank you to all the teams on vendor's side who resolved our queries so fast!!</p>]]></content>
-        <author>
-            <name>Param Jasani</name>
-            <uri>https://github.com/param-jasani</uri>
-        </author>
-        <category label="misc" term="misc"/>
-        <category label="VirusTotal" term="VirusTotal"/>
-        <category label="False-Positives" term="False-Positives"/>
-        <category label="Antivirus" term="Antivirus"/>
-        <category label="Domain-Reputation" term="Domain-Reputation"/>
     </entry>
 </feed>
