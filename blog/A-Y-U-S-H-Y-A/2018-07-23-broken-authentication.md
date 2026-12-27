@@ -23,9 +23,8 @@ What will broken authentication allow one to do?
 
 Instead of going to the login page,one will directly type the address example.com/admin.html on their URL bar.
 
-**
-**
-**Example 2**:-
+
+#### **Example 2**:-
 
 
 I have a web page named example.com/login.html
@@ -55,4 +54,3 @@ It will allow one to attack the web page using methods like:-
 
 Hope you enjoyed,
 
-4YU3H41
