@@ -26,12 +26,12 @@ const config = {
   //
   // Never commit a PR-specific value. Defaults below target Cloudflare
   // Pages, which serves the site at the domain root.
-  url: process.env.SITE_URL || 'https://blog.haxnation.org',
-  baseUrl: process.env.PREVIEW_BASE_URL || process.env.BASE_URL || '/',
+  url: process.env.SITE_URL || 'https://haxnation.org',
+  baseUrl: process.env.PREVIEW_BASE_URL || process.env.BASE_URL || '/blog/',
 
   organizationName: 'haxnation',  // GitHub org/user owning the repo
   projectName: 'blog',     // Repo name
-  trailingSlash: false,
+  trailingSlash: true,
 
   onBrokenLinks: 'throw',
 
@@ -155,7 +155,7 @@ const config = {
         indexBlog: true,
         indexDocs: false,
         indexPages: false,
-        blogRouteBasePath: '/',
+        blogRouteBasePath: '/blog/',
         language: ['en'],
         highlightSearchTermsOnTargetPage: true,
         explicitSearchResultPath: true,
@@ -216,10 +216,10 @@ const config = {
         },
         hideOnScroll: false,
         items: [
-          { to: '/', label: 'Blog', position: 'left', exact: true },
-          { to: '/tags', label: 'Tags', position: 'left' },
-          { to: '/archive', label: 'Archive', position: 'left' },
-          { to: '/authors', label: 'Authors', position: 'left' },
+          { to: '/blog/', label: 'Blog', position: 'left', exact: true },
+          { to: '/blog/tags', label: 'Tags', position: 'left' },
+          { to: '/blog/archive', label: 'Archive', position: 'left' },
+          { to: '/blog/authors', label: 'Authors', position: 'left' },
           {
             href: 'https://Haxnation.org',
             label: 'Main Site',
@@ -244,9 +244,9 @@ const config = {
           {
             title: 'Blog',
             items: [
-              { label: 'All Posts', to: '/' },
-              { label: 'Tags', to: '/tags' },
-              { label: 'Archive', to: '/archive' },
+              { label: 'All Posts', to: '/blog/' },
+              { label: 'Tags', to: '/blog/tags' },
+              { label: 'Archive', to: '/blog/archive' },
             ],
           },
           {
