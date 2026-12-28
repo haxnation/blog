@@ -14,6 +14,7 @@ description: "OWASP Top 10 - Application Security (2017) Introduction The Open W
 
 The Open Web Application Security Project (OWASP) is a non-profit community helps organizations to develop secured applications. The OWASP Top 10 Web Application Security Risks was updated in 2017 to provide guidance to developers and security professionals on the most critical vulnerabilities that are commonly found in web applications, which are mostly found in web application.The list is usually refreshed in every 3-4 years.They come up with standards, freeware tools and conferences that help organizations as well as researchers.
 
+<!-- truncate -->
 
 The following are a brief overview about the OWASP Top 10 Web Application Security vulnerabilities:
 

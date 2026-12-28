@@ -14,6 +14,7 @@ description: "Sensitive Data Exposure Introduction Attackers can sniff or modify
 
 Attackers can sniff or modify the sensitive data in web applications and APIs if not properly protected. Attack can lead to leak of financial data, usernames and passwords, or health information that could enable attackers to access such information to commit fraud or steal identities. One popular method for stealing sensitive information is using a man-in-the-middle (MITM) attack.
 
+<!-- truncate -->
 
 ## Responsibility
 

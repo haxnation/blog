@@ -19,6 +19,7 @@ A concept used within encryption is that of keys. Keys are used to encrypt and/o
 
 Public Key Infrastructure is a way to securely share keys for encryption and decryption.
 
+<!-- truncate -->
 
 ## Asymmetric Encryption
 

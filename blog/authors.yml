@@ -1,4 +1,5 @@
 haxnation:
+  page: true
   name: Haxnation
   title: Haxnation Admin
   url: https://github.com/haxnation
@@ -7,6 +8,7 @@ haxnation:
     github: haxnation
 
 param-jasani:
+  page: true
   name: Param Jasani
   title: Stoic after learning about CyberSec
   url: https://github.com/param-jasani
@@ -15,6 +17,7 @@ param-jasani:
     github: param-jasani  
 
 A-Y-U-S-H-Y-A:
+  page: true
   name: Ayushya Shah
   title: Founder @ Haxnation
   url: https://github.com/A-Y-U-S-H-Y-A
@@ -23,6 +26,7 @@ A-Y-U-S-H-Y-A:
     github: A-Y-U-S-H-Y-A  
 
 arham-sayyed:
+  page: true
   name: Arham Sayyed
   title: Security Researcher & Platform Engineer
   url: https://github.com/arham-sayyed
@@ -32,6 +36,7 @@ arham-sayyed:
     instagram: _thatguywearinghoodie
 
 trupti-vibhute:
+  page: true
   name: Trupti Vibhute
   title: Cloud Security Researcher & AWS Student Builder Group Leader
   url: https://github.com/trupti-vibhute
@@ -41,6 +46,7 @@ trupti-vibhute:
     instagram: st0pgeeking
 
 harshzagade:
+  page: true
   name: Harsh Zagade
   title: Kamgar @ Haxnation
   url: https://github.com/harshzagade
@@ -52,6 +58,7 @@ harshzagade:
 # Copy the block below, replacing the key with their GitHub username.
 #
 # their-github-username:
+#   page: true
 #   name: Their Display Name
 #   title: Their Role / Specialty
 #   url: https://github.com/their-username
@@ -61,6 +68,7 @@ harshzagade:
 #     twitter: their-twitter  # optional
 
 24rishishukla-dev:
+  page: true
   name: Rishi Shukla
   title: Event Manager & Technical Blog Writer @ HaxNation
   url: https://github.com/24rishishukla-dev
@@ -70,6 +78,7 @@ harshzagade:
     linkedin: rishi-shukla24
 
 shri004:
+  page: true
   name: Shrishti Yadav
   title: Community Blog Writer @ HaxNation
   url: https://github.com/shri004
@@ -78,6 +87,7 @@ shri004:
     github: shri004
 
 Sadafansari227:
+  page: true
   name: Sadaf Ansari
   title: Cybersecurity Student
   url: https://github.com/Sadafansari227

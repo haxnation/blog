@@ -12,6 +12,7 @@ description: "Introduction Security Information and Event Management (SIEM) is c
 Security Information and Event Management (SIEM) is considered the cornerstone of blue teaming in cybersecurity. Below is a summary of SIEMs (with a larger focus on QRadar by IBM, as a large number of the references spoke about it) divided into various organised sub-topics. The references to the main resources are given at the end.
 NOTE: This blog is not sponsored, and in no way should it be considered a promotion for any product.
 
+<!-- truncate -->
 
 ## Why did SIEMs come into existence?
 

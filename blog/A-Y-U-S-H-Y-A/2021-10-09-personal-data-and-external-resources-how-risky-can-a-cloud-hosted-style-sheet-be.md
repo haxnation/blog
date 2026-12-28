@@ -18,6 +18,7 @@ A website usually consists of a front-end and back-end. The front-end usually co
 
 When one connects to the Internet, they are given an IP address by their Internet Provider. The IP address they receive is unique in the internet but may be shared by the devices in the same house/area. When the website requires a style-sheet or any resource from a CDN, it sends a request to the CDN via your browser with a referrer header containing the website link. The request sent contains a lot of your data such as your IP address.
 
+<!-- truncate -->
 
 ## Setting up the lab - The Basic
 
