@@ -11,6 +11,8 @@ description: "What is broken authentication? Broken authentication is when one g
 
 Broken authentication is when one gains access to specific parts of a web application without proper login/permissions.
 
+<!-- truncate -->
+
 #### **Example**:-
 
 

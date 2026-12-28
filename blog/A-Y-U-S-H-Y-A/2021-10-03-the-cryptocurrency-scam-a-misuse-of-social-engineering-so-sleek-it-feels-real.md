@@ -14,6 +14,7 @@ description: "The Crytocurrency Scam - A misuse of Social Engineering so sleek, 
 
 With the increase in the adoption of crytocurrencies, a lot of scammers come out with newer methods to use technologies unknown to the masses to steal money and run various scams. Below are a few terms you need to know about before moving forward with the case study.
 
+<!-- truncate -->
 
 **Wallet**: A place where one can store various cryptocurrencies. Helps serve as an identity in the world of blockchain
 
