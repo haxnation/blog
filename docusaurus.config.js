@@ -13,21 +13,29 @@ const config = {
   tagline: 'Insights, Research & Community from Haxnation',
   favicon: 'img/favicon.svg',
 
-  // ── Deployment target ─────────────────────────────────────────────
-  // The site is built for a ROOT-mounted host, so baseUrl must be '/'.
-  // 'url' is the public origin (canonical links, sitemap, OG tags).
+  // ── Deployment targets ────────────────────────────────────────────
+  // ONE source, TWO mounts — Docusaurus bakes baseUrl into every asset
+  // URL and link at build time, so each mount needs its own build:
   //
-  //   Cloudflare Pages (production):  SITE_URL=https://blog.haxnation.org
-  //                                  BASE_URL=/
-  //   GitHub Pages  (gh-pages prod):  SITE_URL=https://haxnation.github.io
-  //                                  BASE_URL=/blog/
+  //   blog.haxnation.org (root):   Cloudflare Pages project.
+  //                                SITE_URL=https://blog.haxnation.org
+  //                                BASE_URL=/
+  //   haxnation.org/blog/ (subpath): GitHub Pages — the gh-pages branch
+  //                                (deploy.yml) and the committed copy in
+  //                                haxnation/haxnation.github.io (sync-blog.yml).
+  //                                SITE_URL=https://haxnation.org
+  //                                BASE_URL=/blog/
   //   PR previews:                   PREVIEW_BASE_URL=/blog/pr-123/
   //                                  (see .github/workflows/preview-*.yml)
   //
-  // Never commit a PR-specific value. Defaults below target Cloudflare
-  // Pages, which serves the site at the domain root.
-  url: process.env.SITE_URL || 'https://haxnation.org',
-  baseUrl: process.env.PREVIEW_BASE_URL || process.env.BASE_URL || '/blog/',
+  // Defaults below are the root mount, so a bare `npm run build` on
+  // Cloudflare Pages works with no env vars. The subpath builds above
+  // already pass SITE_URL/BASE_URL explicitly — do not "fix" the defaults
+  // to /blog/ or blog.haxnation.org breaks (assets 404, baseUrl error).
+  // Navbar/footer/search paths below are baseUrl-relative for the same
+  // reason: never hardcode '/blog/' there.
+  url: process.env.SITE_URL || 'https://blog.haxnation.org',
+  baseUrl: process.env.PREVIEW_BASE_URL || process.env.BASE_URL || '/',
 
   organizationName: 'haxnation',  // GitHub org/user owning the repo
   projectName: 'blog',     // Repo name
@@ -155,7 +163,8 @@ const config = {
         indexBlog: true,
         indexDocs: false,
         indexPages: false,
-        blogRouteBasePath: '/blog/',
+        // Blog routeBasePath (config above), NOT including baseUrl.
+        blogRouteBasePath: '/',
         language: ['en'],
         highlightSearchTermsOnTargetPage: true,
         explicitSearchResultPath: true,
@@ -216,10 +225,10 @@ const config = {
         },
         hideOnScroll: false,
         items: [
-          { to: '/blog/', label: 'Blog', position: 'left', exact: true },
-          { to: '/blog/tags', label: 'Tags', position: 'left' },
-          { to: '/blog/archive', label: 'Archive', position: 'left' },
-          { to: '/blog/authors', label: 'Authors', position: 'left' },
+          { to: '/', label: 'Blog', position: 'left', exact: true },
+          { to: '/tags', label: 'Tags', position: 'left' },
+          { to: '/archive', label: 'Archive', position: 'left' },
+          { to: '/authors', label: 'Authors', position: 'left' },
           {
             href: 'https://Haxnation.org',
             label: 'Main Site',
@@ -244,9 +253,9 @@ const config = {
           {
             title: 'Blog',
             items: [
-              { label: 'All Posts', to: '/blog/' },
-              { label: 'Tags', to: '/blog/tags' },
-              { label: 'Archive', to: '/blog/archive' },
+              { label: 'All Posts', to: '/' },
+              { label: 'Tags', to: '/tags' },
+              { label: 'Archive', to: '/archive' },
             ],
           },
           {
